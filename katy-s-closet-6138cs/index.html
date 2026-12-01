@@ -479,35 +479,6 @@
   }
   /* ---- end header option B 2026-11-02 ---- */
 </style>
-<style id="rate-compare">
-  .price-row { grid-template-columns: .8fr 1.5fr; }
-  .rc-col { display: block; min-width: 0; }
-  .rc-num { display: block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22pt; line-height: 1.05; }
-  .rc-them .rc-num { color: #E2E8F0; text-shadow: none; }
-  .rc-lbl { display: block; font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9FB0C9; text-shadow: none; margin-top: 3px; }
-  .rc-money { display: block; font-family: 'Montserrat', sans-serif; font-size: 9.5pt; font-weight: 800; letter-spacing: 0; color: #fff; text-shadow: none; margin-top: 3px; }
-  .rc-money.rc-pink { color: #FFB4B4; }
-  .rc-money.rc-cyan { color: #00D4FF; }
-  .rc-duo { display: flex; gap: 16px; align-items: stretch; }
-  .rc-sep { display: block; width: 1px; background: rgba(255,255,255,.14); }
-  .opt .rc-duo { margin-top: 10px; }
-  .rc-col .pill { display: block; width: fit-content; white-space: nowrap; margin-bottom: 9px; text-shadow: none; }
-  .rc-duo > .rc-col:first-child { flex: 0 0 auto; }
-  /* sharper top card (Chris 2026-11-24): bigger solid pills that read at a glance, group labels */
-  .price-row .pill { font-size: 8pt; letter-spacing: 1px; padding: 5px 12px 4px; text-shadow: none; }
-  .price-row .pill-today { background: #3B4A66; color: #FFFFFF; border-color: #3B4A66; }
-  .price-row .pill-us { background: #00D4FF; color: #04111F; border-color: #00D4FF; }
-  .price-row .pc-label { margin-bottom: 9px; line-height: 1; }
-  .price-row .pc-label .pill { top: 0; }
-  .rc-grp { display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; font-size: 7.5pt; font-weight: 800;
-    letter-spacing: .16em; text-transform: uppercase; color: #9FB0C9; margin-bottom: 11px; text-shadow: none; }
-  .rc-grp::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.16); }
-  .rc-grp-us { color: #00D4FF; }
-  .rc-grp-us::after { background: rgba(0,212,255,.40); }
-  @media screen and (max-width: 640px) { .rc-duo { gap: 10px; } .rc-duo .rc-num { font-size: 18pt; white-space: nowrap; } }
-  .opt .rc-us .rc-num { color: var(--cyan); text-shadow: 0 0 14px rgba(0,212,255,.45); }
-  @media print { .rc-num { font-size: 17pt; } .rc-money { font-size: 8pt; } }
-</style>
 <style id="lean-css">
   /* regular proposal, staple trims (2026-11-24 preview) */
   .chart-card + .insight { font-size: 12.5pt; padding: 18px 22px; line-height: 1.6; }
@@ -552,14 +523,14 @@
       <h2>Know what sells, department by department.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="pc-label"><span class="pill pill-today">Your provider</span> </div>
-          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">3%</span><span class="rc-lbl">Added on credit cards</span><span class="rc-money rc-pink">rung on an old cash register, no department totals</span></span></div>
-          <div class="pc-sub"></div>
+          <div class="pc-label"><span class="pill pill-today">Today</span> Added on credit cards</div>
+          <div class="pc-value today">3%</div>
+          <div class="pc-sub">Rung on an old cash register, no department totals</div>
         </div>
         <div class="price-cell">
-          <div class="pc-label"><span class="pill pill-us">AllProPay</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">$0</span><span class="rc-lbl">Every card sale</span><span class="rc-money rc-cyan">your cost on credit card sales</span></span></div>
-          <div class="pc-sub"></div>
+          <div class="pc-label"><span class="pill pill-us">AllProPay</span> Credit card sales</div>
+          <div class="pc-value us">$0</div>
+          <div class="pc-sub">Your cost. Your customers keep seeing 3%</div>
         </div>
       </div>
       <div class="hero-extra">Debit customers pay the tag price, never extra. Debit costs you <strong>1% + $0.25</strong> a sale.</div>
