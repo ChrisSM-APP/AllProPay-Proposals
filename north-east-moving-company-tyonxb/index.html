@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AllProPay Proposal | North East Moving Company</title>
+<title>North East Moving Company | Your September statement, line by line</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -542,20 +542,240 @@
   .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
   .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
 </style>
-<style id="lean-css">
-  /* regular proposal, staple trims (2026-11-24 preview) */
+<style id="stmt-css">
+/* BD_CSS_START */
+  /* ==== statement breakdown components (match pass 2026-11-23) ==== */
+  .top-paper.bd-top { padding-bottom: 0; }
+  .bd-meta { font-size: 9pt; color: var(--muted); margin-top: 6px; }
+  .section { margin-bottom: 26px; }
+  .section > p { font-size: 9.5pt; }
+  /* section headings read like the proposal's .sec-label */
+  .section-header { font-family: 'Montserrat', sans-serif; font-size: 9pt; font-weight: 700; color: var(--blue);
+    letter-spacing: .14em; text-transform: uppercase; margin: 18px 0 8px; padding: 0; border: 0; }
+  .hero-note { font-size: 8pt; color: var(--muted); margin: 8px 2px 0; line-height: 1.5; }
+  /* month at a glance: one strip, three figures (was three tiles + a green band) */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--mid-gray); border-radius: 12px; overflow: hidden; }
+  .stat-row .stat-cell, .stat-row .stat-cell:nth-child(odd) { background: transparent; border: 0; border-left: 1px solid var(--mid-gray); border-radius: 0; padding: 12px 16px; }
+  .stat-row .stat-cell:first-child { border-left: 0; }
+  .stat-label { font-family: 'Montserrat', sans-serif; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .stat-value { font-family: 'Montserrat', sans-serif; font-size: 16pt; font-weight: 800; color: var(--navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat-value.danger { color: #B4234A; }
+  .stat-sub { font-size: 8pt; color: var(--muted); margin-top: 3px; }
+  .content .section table, .content table.sxs { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .content .section table th, .content table.sxs th { background: var(--navy); color: #fff; text-align: left; padding: 7px 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 8.5pt; }
+  .content .section table th.num, .content .section table td.num, .content table.sxs th.num, .content table.sxs td.num { text-align: right; }
+  .content .section table td, .content table.sxs td { padding: 6px 10px; border-bottom: 1px solid var(--mid-gray); }
+  tr.total-row td { font-weight: 700; background: var(--light-gray); border-top: 2px solid var(--navy); }
+  tr.group td { background: #EEF2FF; font-weight: 700; color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 8.5pt; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* side-by-side "Today vs AllProPay" grid (2026-08-27; colours Chris-approved 2026-11-13) */
+  .content table.sxs { font-size: 8.5pt; }
+  .content table.sxs th, .content table.sxs td { padding: 5px 8px; }
+  table.sxs th.band { text-align: center; font-size: 9pt; letter-spacing: 0.3px; border-left: 2px solid #fff; }
+  .content table.sxs th.band.b-lbl { background: var(--navy); }
+  .content table.sxs th.band.b-now { background: #64748B; }
+  .content table.sxs th.band.b-new { background: var(--blue); }
+  .content table.sxs th.band.b-alt { background: #2B5FD9; }
+  .content table.sxs th.sub { background: #E2E8F0; color: #334155; font-size: 7.5pt; letter-spacing: 0.4px; text-transform: uppercase; text-align: right; border-left: 2px solid #fff; }
+  .content table.sxs th.sub.first { text-align: left; }
+  table.sxs td.now { background: #F5F7FA; color: #5A6B85; text-align: right; border-left: 2px solid #fff; }
+  table.sxs td.new { background: #EFF6FF; color: var(--blue); font-weight: 700; text-align: right; border-left: 2px solid #fff; }
+  table.sxs td.alt { background: #F1F5FE; color: #1E3A8A; font-weight: 600; text-align: right; border-left: 2px solid #fff; }
+  table.sxs td.brand { font-weight: 600; color: var(--navy); }
+  table.sxs tr.total-row td.now { background: #E2E8F0; color: #334155; font-size: 10pt; }
+  table.sxs tr.total-row td.new { background: #E5EDFF; color: var(--blue); font-size: 10pt; }
+  table.sxs tr.total-row td.alt { background: #DCE6FB; color: #1E3A8A; font-size: 10pt; }
+  table.sxs td.alt.less { color: var(--blue); font-weight: 800; }
+  .sxs-save { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 20px; margin-top: 12px; }
+  .sxs-save .ss-label { font-family: 'Montserrat', sans-serif; font-size: 9pt; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.85; }
+  .sxs-save .ss-sub { font-size: 8pt; opacity: 0.75; margin-top: 2px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .sxs-save .ss-figure { font-family: 'Montserrat', sans-serif; font-size: 19pt; font-weight: 800; line-height: 1; color: #00D4FF; white-space: nowrap; }
+  .sxs-save.alt { background: #EEF3FD; color: #1E3A8A; border: 1px solid #A9C1F2; border-left: 4px solid #2B5FD9; padding: 10px 20px; margin-top: 8px; }
+  .sxs-save.alt .ss-label { opacity: 1; color: #2B5FD9; }
+  .sxs-save.alt .ss-sub { opacity: 1; color: #475C8F; }
+  .sxs-save.alt .ss-figure { font-size: 14pt; color: #1E3A8A; }
+  .flag { font-weight: 700; }
+  .flag.red { color: #B4234A; }
+  .flag.ok { color: var(--muted); font-weight: 500; }
+  .takeaways { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .takeaway { border: 1px solid var(--mid-gray); border-radius: 12px; padding: 12px 14px; }
+  .takeaway .t-num { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #0066FF 0%, #00D4FF 100%); color: #04111F; font-weight: 700; text-align: center; line-height: 22px; font-size: 9pt; margin-right: 8px; }
+  .takeaway .t-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10pt; color: var(--navy); }
+  .takeaway .t-body { font-size: 9pt; color: var(--text); margin-top: 6px; }
+  .content .note { font-size: 8pt; color: var(--muted); margin-top: 16px; line-height: 1.6; border-top: 1px solid var(--mid-gray); padding-top: 12px; }
+  .bd-booking { margin-top: 18px; }
+  .bd-booking .be-title { text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 10pt; color: #334155; margin-bottom: 8px; }
+  .bd-booking iframe { width: 100%; height: 620px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; display: block; }
+  .bd-booking .be-fallback { text-align: center; font-size: 8pt; color: var(--muted); margin-top: 8px; }
+  @media print {
+    .bd-booking { display: none !important; }
+    .sxs-save, table.sxs td, table.sxs th, .takeaway .t-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media screen and (max-width: 640px) {
+    .stat-row { grid-template-columns: 1fr; }
+    .stat-row .stat-cell, .stat-row .stat-cell:nth-child(odd) { border-left: 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .stat-row .stat-cell:first-child { border-top: 0; }
+    .sxs-save { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  /* phones: the wide grid scrolls inside its own section instead of crushing the figures */
+  @supports selector(:has(*)) {
+    @media screen and (max-width: 640px) {
+      .section:has(> table.sxs) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .section:has(> table.sxs) > table.sxs { min-width: 600px; }
+    }
+  }
+  @media screen {
+    .bd-meta, .hero-note { color: #9FB0C9; }
+    .content .section-header { color: #00D4FF; border: 0; }
+    .stat-row { border-color: rgba(255,255,255,0.10); background: linear-gradient(160deg, #121C30, #0E1628); }
+    .stat-row .stat-cell, .stat-row .stat-cell:nth-child(odd) { background: transparent; border-color: rgba(255,255,255,0.08); }
+    .stat-label, .stat-sub { color: #9FB0C9; }
+    .stat-value { color: #FFFFFF; }
+    .stat-value.danger { color: #FFB4B4; }
+    .flag.red { color: #FFB4B4; }
+    .content .section table th, .content table.sxs th.band.b-lbl { background: rgba(255,255,255,0.06); color: #FFFFFF; }
+    .content .section table td, .content table.sxs td { border-color: rgba(255,255,255,0.08); }
+    tr.group td { background: rgba(255,255,255,0.06); color: #FFFFFF; }
+    tr.total-row td { background: rgba(0,102,255,0.14); color: #FFFFFF; border-top-color: rgba(0,212,255,0.35); }
+    /* column lines stay white top to bottom (Chris 2026-11-13: "keep them all white") */
+    table.sxs td.now, table.sxs tr.total-row td.now { background: rgba(255,255,255,0.04); color: #9FB0C9; border-left-color: #FFFFFF; }
+    table.sxs td.new, table.sxs tr.total-row td.new { background: rgba(0,102,255,0.16); color: #00D4FF; border-left-color: #FFFFFF; }
+    /* one blue family (Chris 2026-11-24: "the different blues still seem a little odd"): both of our
+       columns share the brand blue header and one cell tint; the white column lines tell them apart. */
+    .content table.sxs th.band.b-new, .content table.sxs th.band.b-alt { background: #0052FF; }
+    table.sxs td.alt { background: rgba(0,102,255,0.16); color: #FFFFFF; font-weight: 700; border-left-color: #FFFFFF; }
+    table.sxs tr.total-row td.new, table.sxs tr.total-row td.alt { background: rgba(0,102,255,0.30); border-left-color: #FFFFFF; }
+    table.sxs tr.total-row td.alt { color: #FFFFFF; }
+    table.sxs td.alt.less, table.sxs tr.total-row td.alt.less { color: #00D4FF; font-weight: 800; }
+    .content table.sxs th.sub { background: rgba(255,255,255,0.04); color: #9FB0C9; }
+    table.sxs td.brand { color: #FFFFFF; }
+    .sxs-save { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%); border: 1px solid rgba(0,212,255,0.25); }
+    .sxs-save.alt { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%); color: #FFFFFF; border: 1px solid rgba(0,212,255,0.25); padding: 12px 20px; }
+    .sxs-save.alt .ss-label { color: #FFFFFF; }
+    .sxs-save.alt .ss-figure { color: #00D4FF; font-size: 19pt; }
+    .sxs-save.alt .ss-sub { color: #DCE6FB; }
+    .takeaway { border-color: rgba(255,255,255,0.10); background: linear-gradient(160deg, #121C30, #0E1628); }
+    .takeaway .t-title { color: #FFFFFF; }
+    .takeaway .t-body { color: #C9D3E3; }
+    .bd-booking .be-title { color: #F5F7FA; }
+    .bd-booking iframe { border: 1px solid rgba(255,255,255,0.08); }
+    .bd-booking .be-fallback { color: #9FB0C9; }
+    .bd-booking .be-fallback a { color: #00D4FF; }
+  }
+  /* figures never break mid-number on a phone; the table scrolls sideways instead (2026-11-24) */
+  .content .section td.num, .content .section th.num, table.sxs td.now, table.sxs td.new, table.sxs td.alt, table.sxs th.sub { white-space: nowrap; }
+  /* 2026-11-24 (Chris): no column lines except ONE white line where each group starts: their
+     processor, our Cost+, our Dual Pricing. The build marks those cells .sepl, puts Dual Pricing
+     last so Cost+ sits beside their pricing, and colours each compared figure: .c-bad = the side
+     that costs more, .c-good = the side that costs less, .c-vol = their volume (plain white).
+     Replaces the 2026-11-13 all-white column lines. */
+  table.sxs th.band, .content table.sxs th.sub, table.sxs td.now, table.sxs td.new, table.sxs td.alt { border-left: 0 !important; }
+  .content table.sxs th.sepl, .content table.sxs td.sepl { border-left: 2px solid #FFFFFF !important; }
+  table.sxs td.c-bad { color: #B4234A !important; }
+  table.sxs td.c-good { color: #0F7B4F !important; }
+  @media screen {
+    table.sxs td.c-vol { color: #FFFFFF !important; }
+    table.sxs td.c-bad { color: #FFB4B4 !important; }
+    table.sxs td.c-good { color: #86E3B4 !important; }
+    /* ours and lower, shown in our own cyan: "% less", Dual Pricing, and our totals (Chris 2026-11-24) */
+    table.sxs td.c-ours { color: #00D4FF !important; }
+  }
+  table.sxs td.c-ours { font-weight: 800; }
+  /* every group header sits on one line (Chris 2026-11-24); phones scroll the grid sideways anyway */
+  .content table.sxs th.band { white-space: nowrap; font-size: 8.5pt; letter-spacing: 0; }
+  .content table.sxs th.band.b-lbl { white-space: normal; }
+  .content table.sxs th, .content table.sxs td { padding-left: 6px; padding-right: 6px; }
+  .content table.sxs th.sub { letter-spacing: 0; }
+  /* a grid with one header row (the itemized table) centres its figures */
+  table.sxs td.c-ctr, .content table.sxs th.c-ctr { text-align: center !important; }
+  @media screen {
+    .sxs-save:not(.alt) .ss-figure { color: #86E3B4; }
+    /* totals get the glow the AllProPay boards use on their numbers (Chris 2026-11-24: "a bit of pop/shine") */
+    .sxs-save .ss-figure { text-shadow: 0 0 18px rgba(0,212,255,.60), 0 0 2px rgba(0,212,255,.35); }
+    .sxs-save:not(.alt) .ss-figure { text-shadow: 0 0 18px rgba(134,227,180,.55), 0 0 2px rgba(134,227,180,.35); }
+    table.sxs tr.total-row td.c-ours { text-shadow: 0 0 14px rgba(0,212,255,.60); }
+    table.sxs tr.total-row td.c-good { text-shadow: 0 0 14px rgba(134,227,180,.55); }
+    table.sxs tr.total-row td.c-bad { text-shadow: 0 0 14px rgba(255,180,180,.40); }
+  }
+  .ss-prog { color: var(--blue); }
+  @media screen {
+    .content table.sxs th.sub { color: #FFFFFF; }
+    .ss-prog { color: #00D4FF; }
+  }
+  .content table.sxs tr.ph-only { display: none; }   /* the phone's own group-header row */
+  /* Phones (Chris 2026-11-24: "I only see Electronic Payments, I don't see AllPro"): no sideways
+     scroll. The build marks volume, the rate columns and "% less" .ph-hide, so a phone shows the
+     card, what they charged, what Cost+ costs and Dual Pricing. The full grid shows from 641px up
+     (a phone held sideways, a tablet, a desktop). */
+  @media screen and (max-width: 640px) {
+    .section:has(> table.sxs) { overflow-x: visible !important; }
+    .section:has(> table.sxs) > table.sxs, .content table.sxs { min-width: 0 !important; }
+    .content table.sxs .ph-hide, .content table.sxs tr.ph-off { display: none !important; }
+    .content table.sxs tr.ph-only { display: table-row !important; }
+    .content table.sxs th.sepl-ph, .content table.sxs td.sepl-ph { border-left: 2px solid #FFFFFF !important; }
+    .content table.sxs th.band { white-space: normal; font-size: 7.5pt; line-height: 1.25; }
+    .content table.sxs th, .content table.sxs td { padding-left: 5px; padding-right: 5px; font-size: 8pt; }
+    .content table.sxs th.sub { font-size: 6.5pt; }
+    table.sxs tr.total-row td.now, table.sxs tr.total-row td.new, table.sxs tr.total-row td.alt { font-size: 8.5pt !important; }
+    .content table.sxs td.now, .content table.sxs td.new, .content table.sxs td.alt { text-align: center !important; }
+    .content table.sxs th.sub { text-align: center !important; }
+    .content table.sxs th.sub.first { text-align: left !important; }
+  }
+  /* 2026-11-24 (Chris: "Fix all three"). The proposal CSS lets every td break between letters
+     (overflow-wrap: anywhere). Beside nowrap figures that crushed the first column of a four- or
+     five-column table to one letter per line on a phone. Names break at words only. */
+  .content .section table td:first-child, .content .section table th:first-child,
+  .content table.sxs td.brand, .content table.sxs th.b-lbl { overflow-wrap: normal; word-break: normal; }
+  @media screen and (max-width: 640px) {
+    /* card-mix table: small enough that five columns fit without a sideways scroll */
+    .content .section .tbl-scroll table th, .content .section .tbl-scroll table td { padding: 6px 4px; font-size: 7.5pt; }
+    .content .section .tbl-scroll table th { font-size: 6.5pt; white-space: normal !important; overflow-wrap: normal; word-break: normal; vertical-align: bottom; }
+  }
+  @supports selector(:has(*)) {
+    @media screen and (max-width: 640px) {
+      /* itemized table with a "What it is" column: a phone shows the line, their figure and ours */
+      .content table.sxs:has(th.b-lbl + th.b-lbl) tr > :nth-child(2):not(:last-child) { display: none !important; }
+      .content table.sxs:has(th.b-lbl + th.b-lbl) tr > :nth-child(3) { border-left: 2px solid #FFFFFF !important; }
+    }
+  }
+  @media print {
+    /* a heading never sits alone at the foot of a page, and a table or a row never splits */
+    .section-header, .section-header + p, .sec-label, tr.group { break-after: avoid; page-break-after: avoid; }
+    .content .section table, .content table.sxs, .tbl-scroll, .sxs-save, .takeaway, .stat-row { break-inside: avoid; page-break-inside: avoid; }
+    .content .section table tr { break-inside: avoid; page-break-inside: avoid; }    .section-header + p { break-inside: avoid; page-break-inside: avoid; orphans: 4; widows: 4; }
+  }
+  /* ==== end statement breakdown components ==== */
+
+  /* one-page statement layout (2026-11-24) */
   .chart-card + .insight { font-size: 12.5pt; padding: 18px 22px; line-height: 1.6; }
   .chart-card + .insight strong:last-of-type { text-decoration: none; padding-bottom: 6px;
     background: linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,.28) 100%) no-repeat 0 100% / 100% 3px; }
+  details.stmt { margin: 12px 0 28px; border-radius: 16px; border: 1px solid #0052FF; overflow: hidden; }
+  details.stmt > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; padding: 22px 26px; background: linear-gradient(90deg, #0052FF 0%, #0A84FF 100%); color: #FFFFFF; }
+  details.stmt > summary::-webkit-details-marker { display: none; }
+  details.stmt .st-t { display: block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13.5pt; line-height: 1.2; white-space: normal; }
+  details.stmt > summary > :first-child { min-width: 0; }
+  details.stmt .st-btn { white-space: nowrap; }
+  details.stmt .st-s { display: block; font-size: 10pt; opacity: .92; margin-top: 4px; }
+  details.stmt .st-btn { flex: none; background: #FFFFFF; color: #0052FF; font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 13pt; border-radius: 999px; padding: 14px 30px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  details.stmt .st-btn .st-close, details.stmt[open] .st-btn .st-open { display: none; }
+  details.stmt[open] .st-btn .st-close { display: inline; }
+  details.stmt > .stmt-in { padding: 10px 10px 12px; }
+  /* hero money lines (Chris 2026-11-24): "about" in white, our monthly figure in a soft green against their pink */
   .rc-abt { color: #FFFFFF; }
   .rc-good { color: #86E3B4; }
+  /* the booking calendar is tall and pushed the page past the application button; it opens on request */
   details.book-fold { margin-top: 16px; text-align: center; }
   details.book-fold > summary { cursor: pointer; list-style: none; display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700;
     font-size: 10.5pt; color: #FFFFFF; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 11px 24px; }
   details.book-fold > summary::-webkit-details-marker { display: none; }
   details.book-fold[open] > summary { margin-bottom: 12px; }
   details.book-fold .be-title { display: none; }
-  @media print { details.book-fold { display: none; } }
+  @media screen and (max-width: 640px) { details.stmt > .stmt-in { padding: 6px 10px 10px; } details.stmt .st-t { font-size: 13pt; white-space: normal; }
+    details.stmt > summary { flex-direction: column; align-items: flex-start; padding: 18px; } details.stmt .st-btn { align-self: stretch; text-align: center; } }
+  @media print { details.stmt { border: 0; } details.stmt > summary, details.book-fold { display: none; } details.stmt > .stmt-in { padding: 0; } }
 </style>
 </head>
 <body>
@@ -571,55 +791,95 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Pat, thanks for your time this morning. Here is the Stripe side in writing, like I promised, at about $20,000 a month.</p><p>You keep taking cards over the phone and sending invoices the way you do now. The only thing that changes is the rate.</p><p>Clover gets its own side by side next. Text me with any question.</p><p class="on-sign">Tammy Millar</p><p class="on-phone"><a href="tel:+19299303050">929-930-3050</a></p></div>
+  <div class="open-note"><p>Pat and Gina, thanks for sending over September's Clover statement. I went through it line by line. You paid $605.05 on $20,396.50 in card sales, a flat 2.9% + $0.30 on every card you keyed in.</p><p>Here is the same month with me: each card at its real cost plus 0.30% and $0.05. That is about $691 less per year, and you keep taking cards over the phone and sending invoices the way you do now.</p><p class="on-sign">Tammy Millar</p><p class="on-phone"><a href="tel:+19299303050">929-930-3050</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Pat &middot; December 2, 2026</div>
+      <div class="eyebrow">Prepared for Pat &middot; December 3, 2026</div>
       <h1 class="merchant-h">North East Moving Company</h1>
     </div>
 
     <div class="hero">
-      <h2>About 15% less on the cards you key in.</h2>
+      <h2>About <span style="color:#4DFFA6;text-shadow:0 0 10px rgba(77,255,166,.45)">$691</span> less per year in fees.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="rc-grp">Stripe</div><div class="pc-label"><span class="pill pill-today">Flat rate</span> </div>
-          <div class="pc-value today"><span class="rc-duo rc-duo-them"><span class="rc-col rc-them"><span class="rc-num">3.4% + $0.30</span><span class="rc-lbl">Keyed in</span><span class="rc-money rc-pink"><span class="rc-bad">$3.70</span> on a <span class="rc-bad">$100</span> sale</span></span><span class="rc-sep"></span><span class="rc-col rc-them"><span class="rc-num">2.9% + $0.30</span><span class="rc-lbl">Invoiced or online</span><span class="rc-money rc-pink"><span class="rc-bad">$3.20</span> on a <span class="rc-bad">$100</span> sale</span></span></span></div>
+          <div class="rc-grp">Clover</div><div class="pc-label"><span class="pill pill-today">Flat rate</span> </div>
+          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">2.9% + $0.30</span><span class="rc-lbl">Keyed in, every card</span><span class="rc-money rc-pink"><span class="rc-bad">$605.05</span> on <span class="rc-bad">$20,397</span> in September sales</span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
           <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Cost+</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">2.8% + $0.05</span><span class="rc-lbl">Your rate</span><span class="rc-money">about <span class="rc-good">$586/mo</span>, all in</span></span></div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">2.5% + $0.05</span><span class="rc-lbl">Your rate</span><span class="rc-money"><span class="rc-good">$547</span> for the same September, all in</span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
-      
+      <div class="hero-extra">On every card you pay what Visa, Mastercard and Discover charge, at cost, plus a flat 0.30% and $0.05 a sale. American Express is its own rate plus the same. Nothing else sits on top.</div>
     </div>
 
     
 
-    <div class="chart-card"><div class="cc-title">Your month at $20,000</div><table class="bar-chart"><tr><td class="bc-label">Stripe</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value">about $686</td></tr><tr><td class="bc-label us">Cost+</td><td class="bc-track"><div class="bc-bar us" style="width:85%"></div></td><td class="bc-value us">about $586</td></tr></table><div class="cc-note">Stripe at its published keyed price.<br>Mine is each card's real cost plus 0.60% and $0.05, with the $25 monthly fee in.</div></div>
+    <div class="chart-card"><div class="cc-title">What Clover keeps each month</div><table class="bar-chart"><tr><td class="bc-label">Clover</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value">about $145</td></tr><tr><td class="bc-label us">Cost+</td><td class="bc-track"><div class="bc-bar us" style="width:60%"></div></td><td class="bc-value us">about $87</td></tr></table><div class="cc-note">Both bars are your September: $605.05 in fees on $20,396.50. About $460 of it is what the card brands charge for keyed-in cards, at any processor.<br>The bars are the rest, my $25 monthly fee included. That card cost is my estimate; a flat rate does not print it.</div></div>
 
-    <div class="insight">Stripe adds 0.50% to every card you key in; here you pay each card's real cost plus a flat <strong>0.60% and $0.05</strong>.</div>
+    <div class="insight">Clover keeps about $145 of your September; with me that part is about $87, <strong>about 40% less</strong>, about <span style="color:#4DFFA6;text-shadow:0 0 10px rgba(77,255,166,.45)">$691</span> less per year.</div>
 
-    <div class="read-more"><div class="sec-label">Worth a read</div><a href="https://allpropay.com/compare-allpropay-vs-stripe.html" target="_blank" rel="noopener" style="display:block; text-decoration:none; border:1px solid #BFD0F5; border-left:4px solid #0052FF; background:#F3F7FF; border-radius:8px; padding:11px 16px; margin-bottom:8px; color:#0B1120;"><span style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:10pt; color:#0052FF;">Stripe and AllProPay, side by side &#8599;</span><br><span style="font-size:9pt; color:#334155;">Published rates, no spin: when Stripe is the right call and where we fit better.</span><br><span style="font-size:8pt; color:#5A6B85;">allpropay.com/compare-allpropay-vs-stripe.html &middot; opens in a new tab, your proposal stays here</span></a></div>
+    <div class="section">
+      <div class="section-header">Your September statement, decoded</div>
+      <div class="stat-row">
+        <div class="stat-cell"><div class="stat-label">Card sales submitted</div><div class="stat-value">$20,397</div><div class="stat-sub">22 card payments, about $927 each</div></div>
+        <div class="stat-cell"><div class="stat-label">Total fees charged</div><div class="stat-value danger">$605.05</div><div class="stat-sub">The Month End Charge on page 2</div></div>
+        <div class="stat-cell"><div class="stat-label">Effective rate</div><div class="stat-value danger">2.97%</div><div class="stat-sub">Every card, every fee, all in.</div></div>
+      </div>
+      </div>
+
+    <details class="stmt" id="statement"><summary><span><span class="st-t">Your September statement, line by line</span><span class="st-s">Card mix, every fee, and my pricing next to yours</span></span><span class="st-btn"><span class="st-open">See the comparison &#9662;</span><span class="st-close">Close &#9652;</span></span></summary><div class="stmt-in"><div class="section"><div class="insight"><strong>Every one of your 22 September payments paid the same 2.9% + $0.30.</strong> A flat rate charges a $1,000 debit card the same $29.30 as a $1,000 rewards card, even though the debit card costs the card brands a small part of that. Of your $605.05, I estimate about $460 is what the card brands charge for keyed-in cards at any processor. The rest, about $145, is what Clover keeps. With me that part is about $87, about 40% less.</div>
+    </div>
+<div class="section">
+      <div class="section-header">Where your volume came from</div>
+      <div class="tbl-scroll">
+      <table class="bd-table">
+        <thead>
+          <tr><th>Card brand</th><th class="num">Card sales</th><th class="num">Payments</th><th class="num">Share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Visa</td><td class="num">$11,167.00</td><td class="num">9</td><td class="num">54.75%</td></tr><tr><td>Mastercard</td><td class="num">$7,499.50</td><td class="num">11</td><td class="num">36.77%</td></tr><tr><td>American Express</td><td class="num">$1,080.00</td><td class="num">1</td><td class="num">5.30%</td></tr><tr><td>Discover</td><td class="num">$650.00</td><td class="num">1</td><td class="num">3.19%</td></tr><tr class="total-row"><td>Total</td><td class="num">$20,396.50</td><td class="num">22</td><td class="num">100%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="insight"><strong>All 22 of your September payments were keyed in, at about $927 each.</strong> Your Visa payments averaged $1,240.78 and your Mastercard payments $681.77. On a flat rate every one of them pays 2.9% + $0.30, whatever that card actually costs.</div>
+    </div>
+
+    <div class="section"><div class="section-header">Line by Line: Today vs AllProPay</div><table class="sxs"><thead><tr class="ph-off"><th class="band b-lbl">Your statement</th><th class="sepl band b-now" colspan="3">Clover</th><th class="sepl band b-alt" colspan="3">AllProPay</th></tr><tr class="ph-only"><th class="band b-lbl">Your statement</th><th class="sepl band b-now">Clover</th><th colspan="2" class="sepl band b-alt">AllProPay</th></tr><tr><th class="sub first">Card type</th><th class="sepl ph-hide sub">Volume</th><th class="ph-hide sub">Your rate</th><th class="sepl-ph sub">You paid</th><th class="sepl ph-hide sub">Your rate</th><th class="sepl-ph sub">You pay</th><th class="sub">Markup, % less</th></tr></thead><tbody><tr><td class="brand">Visa</td><td class="sepl ph-hide c-vol now">$11,167.00</td><td class="ph-hide c-vol now">2.92%</td><td class="sepl-ph c-bad now">$326.54</td><td class="sepl ph-hide c-vol alt">2.51%</td><td class="sepl-ph c-good alt">$280.70</td><td class="c-ours alt less">57% less</td></tr><tr><td class="brand">Mastercard</td><td class="sepl ph-hide c-vol now">$7,499.50</td><td class="ph-hide c-vol now">2.94%</td><td class="sepl-ph c-bad now">$220.79</td><td class="sepl ph-hide c-vol alt">2.57%</td><td class="sepl-ph c-good alt">$193.11</td><td class="c-ours alt less">55% less</td></tr><tr><td class="brand">Discover</td><td class="sepl ph-hide c-vol now">$650.00</td><td class="ph-hide c-vol now">2.95%</td><td class="sepl-ph c-bad now">$19.15</td><td class="sepl ph-hide c-vol alt">2.47%</td><td class="sepl-ph c-good alt">$16.08</td><td class="c-ours alt less">61% less</td></tr><tr><td class="brand">American Express</td><td class="sepl ph-hide c-vol now">$1,080.00</td><td class="ph-hide c-vol now">2.93%</td><td class="sepl-ph now">$31.62</td><td class="sepl ph-hide c-vol alt">3.01%</td><td class="sepl-ph c-bad alt">$32.55</td><td class="c-vol alt less" style="color:#FF8A8A !important;font-weight:800">39% more</td></tr><tr><td class="brand">Monthly account fee</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph now">$6.95</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-bad alt">$25.00</td><td class="alt less" style="color:#FF8A8A !important;font-weight:800">260% more</td></tr><tr class="total-row"><td class="brand">September, all in</td><td class="sepl ph-hide c-vol now">$20,396.50</td><td class="ph-hide c-bad now">2.97%</td><td class="sepl-ph c-bad now">$605.05</td><td class="sepl ph-hide c-ours alt">2.68%</td><td class="sepl-ph c-good alt">$547.44</td><td class="c-ours alt less">40% less</td></tr></tbody></table><div class="sxs-save alt"><div><div class="ss-label">On top of card cost, with <span class="ss-prog">Cost+</span></div><div class="ss-sub">Same month. About $145 kept by Clover today, about $87 with me, the $25 monthly fee included. Every card goes from 2.9% + $0.30 flat to its real cost plus 0.30% and $0.05. That is about $58 a month back, about $691 a year.</div></div><div class="ss-figure">40% less</div></div><p class="note">Everything in the Clover column is worked straight off your September statement: 2.9% and $0.30 on each of the 22 payments, plus the $6.95 platform access fee, adding back to the $605.05 it printed. Clover's flat rate does not show what the card brands charged, so the AllProPay column uses my estimate of that cost for keyed-in cards like yours, then adds mine. "Markup, % less" compares the part on top of that card cost, today and with me, not the whole bill. Your one American Express payment and the monthly fee cost more with me; both are in the total. Your first statement with me prints the real card cost on every line.</p></div>
+
+    <div class="section"><div class="section-header">Every Fee, Itemized</div><p style="margin-bottom:12px">This is your September taken apart, so you can check each line against the pages you already have.</p><table class="sxs"><thead><tr><th class="band b-lbl" style="text-align:left">What it is</th><th class="sepl band b-now" style="text-align:center;">Clover</th><th class="sepl band b-alt" style="text-align:center;">AllProPay</th></tr></thead><tbody><tr class="group"><td colspan="3">Set by the card brands, the same at every processor</td></tr><tr><td class="brand">Interchange and card brand fees on 22 keyed-in payments (my estimate: Clover's statement does not print it)</td><td class="sepl c-ctr c-vol now">Inside the 2.9%</td><td class="sepl c-ctr alt">$460.15</td></tr><tr class="group"><td colspan="3">Charged by the processor</td></tr><tr><td class="brand">Rate on $20,396.50 in card sales: 2.9% flat today, 0.30% on top of card cost with me</td><td class="sepl c-ctr c-bad now">$591.50</td><td class="sepl c-ctr c-good alt">$61.19</td></tr><tr><td class="brand">Per-sale fee, 22 payments: $0.30 today, $0.05 with me</td><td class="sepl c-ctr c-bad now">$6.60</td><td class="sepl c-ctr c-good alt">$1.10</td></tr><tr><td class="brand">Monthly fee: platform access today, one platform fee with me</td><td class="sepl c-ctr now">$6.95</td><td class="sepl c-ctr c-bad alt">$25.00</td></tr><tr class="total-row"><td class="brand">September total</td><td class="sepl c-ctr c-bad now">$605.05</td><td class="sepl c-ctr c-good alt">$547.44</td></tr></tbody></table><p class="note">Why a flat rate costs more: the card brands price a debit card far below a rewards card, and keyed-in cards above tapped ones. A flat rate charges the same on all of them. With me you pay each card's real cost, so every debit card in the mix brings the total down.</p></div>
+
+    <div class="section">
+      <div class="section-header">What this means</div>
+      <div class="takeaways">
+        <div class="takeaway"><span class="t-num">1</span><span class="t-title">One flat price on every card, whatever the card costs.</span><div class="t-body">Clover charged 2.9% + $0.30 on all 22 of your September payments. A debit card or an everyday credit card costs the card brands far less than a rewards card, but the flat rate charges you the same. With me each card is billed at what it actually costs, plus 0.30% and $0.05.</div></div><div class="takeaway"><span class="t-num">2</span><span class="t-title">The part Clover keeps drops about 40%.</span><div class="t-body">On my estimate of your card cost, Clover kept about $145 of September's $605.05. With me that part is about $87, the $25 monthly fee included. That is about $58 a month, about $691 less per year.</div></div><div class="takeaway"><span class="t-num">3</span><span class="t-title">The more debit cards you take, the lower it goes.</span><div class="t-body">My estimate assumes a normal mix of credit cards. Every debit card in the mix costs the card brands less, and with me that saving is yours. On a flat rate it never is. You keep taking cards over the phone and sending invoices the way you do now.</div></div>
+      </div>
+    </div>
+
+    </div></details>
+
+
+    
 
     <div class="sec-label">The account</div>
     <table class="terms-table">
       <tr><td>Your account</td><td>Cards read over the phone, tap to pay on your own phone, and invoices you text or email. The same way you take payments today.</td></tr>
       <tr><td>Platform fee</td><td>$25 per month</td></tr>
-      <tr><td>Your rate</td><td>Each card's real network cost, plus a flat 0.60% and $0.05 a sale. Nothing else stacked on top of it.</td></tr>
+      
       <tr><td>Funding to your bank</td><td>Next day, no charge</td></tr>
     </table>
 
     <p class="promise"><span class="g-big">No contract.</span><span class="g-big">No cancellation fees.</span><span class="g-big">No surprises on your statement.</span></p>
 
     <div class="cta-block">
-      <div class="ct-title">Like the number? Lock it in.</div>
-      <div class="ct-sub"></div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000017647024&x=20270131&s=86dba76a450292dbf30fed9ffa29dbda">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <div class="ct-title">Your real number is already here</div>
+      <div class="ct-sub">Nothing to send me. Your statement is decoded and your number is on this page. Start the application below and I take it from there, or pick a time and I walk you and Gina through the invoice and the app first.</div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000017647024&x=20270201&s=6b9f109fcaaf2bbdad3a5b7a36a75916">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
       <div class="ct-or">Questions first? Text or call me at <a href="tel:+19299303050" class="ca-phone">929-930-3050</a></div>
     </div>
 
@@ -632,7 +892,7 @@
       <img src="AllProPay_Logo.jpg" alt="AllProPay">
       <span>AllProPay &middot; 800-807-0356 &middot; allpropay.com</span>
     </div>
-    <div class="fine">Blended-cost estimates are based on the volume and card mix you shared and are not a guarantee; actual cost depends on card mix and ticket size. No setup fee, no contract, no cancellation fee.</div>
+    <div class="fine">Figures are worked from your September 2026 statement. Card brand cost is estimated for keyed-in cards like yours; actual cost depends on card mix and ticket size. No setup fee, no contract, no cancellation fee.</div>
   </div>
 
 </div>
@@ -656,6 +916,12 @@ var a=document.querySelector("a.apply");
 if(a&&/^https?:/.test(a.href)){a.addEventListener("click",function(){try{ping(b.replace(/\/v$/,"/a")+"?p="+encodeURIComponent(m[1])+"&to="+encodeURIComponent(a.href));}catch(e){}});}
 ping(b+"?p="+encodeURIComponent(m[1]));
 }catch(e){}})();
+</script>
+<script>
+/* one-page statement fold: a link ending in #statement opens it; printing opens it. */
+(function(){try{var d=document.getElementById("statement");if(!d)return;
+if(location.hash==="#statement"){d.open=true;setTimeout(function(){d.scrollIntoView();},60);}
+window.addEventListener("beforeprint",function(){d.open=true;});}catch(e){}})();
 </script>
 </body>
 </html>
