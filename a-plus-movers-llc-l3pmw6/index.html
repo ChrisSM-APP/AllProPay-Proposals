@@ -508,6 +508,40 @@
   .opt .rc-us .rc-num { color: var(--cyan); text-shadow: 0 0 14px rgba(0,212,255,.45); }
   @media print { .rc-num { font-size: 17pt; } .rc-money { font-size: 8pt; } }
 </style>
+<style id="top-card-v2">
+  .hero .price-cell { text-align: center; }
+  .hero .rc-grp { justify-content: center; }
+  .hero .rc-grp::before { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.16); }
+  .hero .rc-grp-us::before { background: rgba(0,212,255,.40); }
+  .hero .rc-col { display: block; }
+  .hero .rc-col .pill, .hero .pc-label .pill { margin-left: auto; margin-right: auto; }
+  .hero .pc-label .pill { display: block; width: fit-content; }
+  .hero .rc-duo { justify-content: center; }
+  .hero .rc-duo > .rc-col, .hero .rc-duo > .rc-col:first-child { flex: 1 1 0; }
+  .hero .rc-lane { display: block; font-family: 'Montserrat', sans-serif; font-size: 8.5pt; font-weight: 700;
+    color: #FFB4B4; margin-top: 4px; letter-spacing: 0; text-shadow: none; }
+  .hero .rc-lane:first-of-type { margin-top: 7px; }
+  .hero .rc-zero { color: #4DFFA6; text-shadow: 0 0 10px rgba(77,255,166,.5); }
+  .hero .rc-duo-them .rc-num { white-space: nowrap; }
+  @media screen and (min-width: 641px) {
+    .hero .price-row:has(.rc-duo-them) { grid-template-columns: 1fr 1fr; }
+    .hero .price-row:has(.rc-duo-them) .rc-num { font-size: 17pt; white-space: nowrap; }
+  }
+  @media screen and (max-width: 640px) { .hero .rc-duo-them .rc-num { font-size: 14pt; } }
+  /* sweep fixes, Chris 2026-11-25. D1/D2: our two programs side by side keep the whole Cost+ rate on one
+     line at phone and computer width. D11: no single word alone on the last line. D12: no empty rows. */
+  .hero .rc-duo .rc-num { white-space: nowrap; }
+  @media screen and (min-width: 641px) { .hero .rc-duo:not(.rc-duo-them) .rc-num { font-size: 19pt; }
+    .hero .rc-duo:not(.rc-duo-them) .rc-num.rc-long { font-size: 16pt; } }
+  @media screen and (max-width: 640px) { .hero .rc-duo:not(.rc-duo-them) .rc-num { font-size: 14pt; }
+    .hero .rc-duo:not(.rc-duo-them) .rc-num.rc-long { font-size: 12pt; } }
+  .hero .rc-money, .hero .rc-grp { text-wrap: balance; }
+  .hero .pc-sub:empty, .hero .rc-money:empty { display: none; }
+  .hero .rc-money.rc-pink { color: #FFFFFF; }
+  .hero .rc-money.rc-pink .rc-bad { color: #FFB4B4; }
+  .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
+  .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
+</style>
 <style id="lean-css">
   /* regular proposal, staple trims (2026-11-24 preview) */
   .chart-card + .insight { font-size: 12.5pt; padding: 18px 22px; line-height: 1.6; }
@@ -537,53 +571,44 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Alvin, thanks for taking my call today. You asked for the cheapest one, so here it is in writing: the card fee is never yours.</p><p>You said it yourself, you are seasonal. This is month to month, so the slow months do not lock you into anything.</p><p class="on-sign">Matt Butcher</p><p class="on-phone"><a href="tel:+19299303969">929-930-3969</a></p></div>
+  <div class="open-note"><p>Alvin, thanks for the time yesterday. You told me you run six on six, so I reworked this for a seasonal business.</p><p>The $25 monthly fee only runs in your busy months. In the slow months it is $0, and you can still take a card when a job comes in.</p><p class="on-sign">Matt Butcher</p><p class="on-phone"><a href="tel:+19299303969">929-930-3969</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Alvin &middot; December 2, 2026</div>
+      <div class="eyebrow">Prepared for Alvin &middot; December 4, 2026</div>
       <h1 class="merchant-h">A-Plus Movers LLC</h1>
     </div>
 
     <div class="hero">
-      <div class="hero-eyebrow">AllProPay Dual Pricing</div>
-      <h2>Start taking cards. The fee is never yours.</h2>
+      <h2>The card fee is never yours. Slow months cost $0.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="pc-label"><span class="pill pill-today">Zelle</span> </div>
-          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">No cards today</span><span class="rc-lbl">What you take now</span><span class="rc-money rc-pink">a card fee would come straight out of your profit</span></span></div>
+          <div class="rc-grp">Zelle</div>
+          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num rc-long">No cards today</span><span class="rc-lbl">What you take now</span><span class="rc-money rc-pink">a card fee would come straight out of your profit</span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
-          <div class="pc-label"><span class="pill pill-us">AllProPay Dual Pricing</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">$0</span><span class="rc-lbl">Every card sale</span><span class="rc-money">you pay $0</span></span></div>
+          <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Dual Pricing</span> </div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">$0</span><span class="rc-lbl">Every card sale</span><span class="rc-money">you pay <span class="rc-good rc-zero">$0</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
-      <div class="hero-extra">Customers who choose to pay by card see the card price before they pay. Nothing changes for anyone paying by Zelle.</div>
+      <div class="hero-extra"><strong>$25 a month</strong> only in the months you are open. <strong>$0</strong> in your slow months.</div>
     </div>
 
     
 
     
 
-    <div class="insight">On Dual Pricing your cost on card sales is <strong>$0</strong>, and everyone paying by Zelle pays your listed price.</div>
-
-    <div class="sec-label">Your two options</div><div class="options"><div class="opt opt-a"><div class="opt-tag">What I recommend</div><div class="opt-name">AllProPay Dual Pricing</div><div class="opt-mech">The card price shows before the customer pays, and the customer paying by card covers the fee.</div><div class="opt-figure">$0</div><div class="opt-figure-sub">your cost on a card payment</div><ul class="opt-list"><li>Customers paying by card see 4% added before they pay.</li><li>Zelle customers pay your listed price, same as today.</li><li>Take the card on the terminal at the job, or text the customer a payment link.</li></ul></div><div class="opt opt-b"><div class="opt-tag">For your busy months</div><div class="opt-name">AllPro Rebate</div><div class="opt-mech">Same setup. The card price goes to 4.99%, and we pay you back part of your card sales.</div><div class="opt-figure">$60 back</div><div class="opt-figure-sub">for every $10,000 in card sales, paid to you</div><ul class="opt-list"><li>The $25 monthly fee goes away.</li><li>It pays in any month your card sales reach $10,000.</li><li>Your card customer pays more than on Dual Pricing, and that is where the money back comes from.</li><li>Start on Dual Pricing and move over on the same account.</li></ul></div></div><div class="opt-note">No contract on either one, and the setup is the same.</div>
-
-    
-
-    
-
-    
+    <div class="insight">On Dual Pricing your cost on card sales is <strong>$0</strong>, in your busy months and your slow ones.</div>
 
     <div class="sec-label">The account</div>
     <table class="terms-table">
       <tr><td>Terminal, app and text payment links</td><td>Included. A card terminal for the job, plus an app and online portal that show every sale. Text or email a payment link, and the customer enters their own card.</td></tr>
-      <tr><td>Platform fee</td><td>$25 per month</td></tr>
-      <tr><td>Commitment</td><td>Month to month, with a 30-day trial. If it is not for you, close it. No exit fee.</td></tr><tr><td>Funding</td><td>Next business day. Card sales you take on a Monday are in your bank on Tuesday.</td></tr>
+      <tr><td>Platform fee</td><td>$25 per month, only in the months you are open. $0 in your slow months, and the account stays on, so you can still take a card.</td></tr>
+      <tr><td>Commitment</td><td>Month to month. Your first month has no platform fee, so you can try it. If it is not for you, close it. No exit fee.</td></tr><tr><td>Funding</td><td>Next business day. Card sales you take on a Monday are in your bank on Tuesday.</td></tr>
       <tr><td>Funding to your bank</td><td>Next day, no charge</td></tr>
     </table>
 
@@ -592,7 +617,7 @@
     <div class="cta-block">
       <div class="ct-title">Like what you see? Start your application</div>
       <div class="ct-sub">Start the application below. Five short steps and you are on your way. Prefer to talk it through first? Pick a time further down.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000017750183&x=20270131&s=ce874412bc54d04e1b1495c0a470ef64">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000017750183&x=20270202&s=fc0a3b658e69321947c953a2096c877c">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
       <div class="ct-or">Questions first? Text or call me at <a href="tel:+19299303969" class="ca-phone">929-930-3969</a></div>
     </div>
 
