@@ -589,6 +589,13 @@
   /* neutralise the page's data-table styling on our layout tables */
   table.em-cols { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 !important; font-size: inherit !important; }
   table.em-cols tr, table.em-cols td { background: transparent !important; border: 0 !important; }
+  /* Top card labels (Wicked Cornhole, 2026-12-08). The page centers the "ServFirst" / "AllProPay"
+     label with display:flex + justify-content:center. Gmail keeps display:flex and drops
+     justify-content and align-items (caniemail.com data, read 2026-12-08), so the label went to
+     the left edge of a centered card. A block with text-align is the same look in every client.
+     The thin rule each side of the label is a flex pseudo-element; it is gone in the email. */
+  .rc-grp { display: block !important; }
+  .hero .rc-grp { text-align: center !important; }
 </style><style id="email-toolbar-css">
   #em-toolbar { position: sticky; top: 0; z-index: 50; background: #0B1120; color: #E2E8F0;
     font-family: Arial, Helvetica, sans-serif; font-size: 13px; padding: 12px 20px;
@@ -628,11 +635,11 @@
 
 <table cellpadding="0" cellspacing="0" class="em-cols" role="presentation"><tr><td style="width:50%; padding:0 7px 0 0px; vertical-align:top;" valign="top" width="50%"><div class="price-cell" style="display:block; width:auto">
 <div class="rc-grp">ServFirst</div>
-<div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">3%</span><span class="rc-lbl">Taken out of every deposit</span><span class="rc-money rc-pink"><span class="rc-abt">about</span> <span class="rc-bad">$97</span> reaches you from a <span class="rc-bad">$100</span> sale</span></span></div>
+<div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">3%</span><span class="rc-lbl">Taken out of every deposit</span><span class="rc-money rc-pink" style="max-width:13.2em; margin-left:auto; margin-right:auto"><span class="rc-abt">about</span> <span class="rc-bad">$97</span> reaches you from a <span class="rc-bad">$100</span>&#160;sale</span></span></div>
 <div class="pc-sub"></div>
 </div></td><td style="width:50%; padding:0 0px 0 7px; vertical-align:top;" valign="top" width="50%"><div class="price-cell" style="display:block; width:auto">
 <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Dual Pricing</span> </div>
-<div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">$0</span><span class="rc-lbl">Every card sale</span><span class="rc-money">you pay <span class="rc-good rc-zero">$0</span></span></span></div>
+<div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">$0</span><span class="rc-lbl">Every card sale</span><span class="rc-money">you pay&#160;<span class="rc-good rc-zero">$0</span></span></span></div>
 <div class="pc-sub"></div>
 </div></td></tr></table></div>
 </div>
@@ -662,7 +669,7 @@
 </div><div class="fine" style="display:block; max-width:100%; text-align:left; margin-top:8px">Every sale shows two prices before the customer pays. The posted price is the card price; cash and check customers get a discount. Any dollar comparison to a current processor is an estimate from the figures you shared, not a quote. No setup fee, no contract, no cancellation fee.</div></div>
 </td></tr></table></div>
 
-<script id="em-compose" type="application/json">{"subject": "Wicked Cornhole - your Dual Pricing page, updated", "body": "Hi Ed,\n\nHere is your page, updated: https://proposals.allpropay.com/wicked-cornhole-6iejvd/\n\nPick a 10-minute slot from the page and we switch you on from there.\n\nChris", "draft_url": "https://mail.google.com/mail/?authuser=chris@allpropay.com#drafts?compose=1a25744bcda76484"}</script><script>
+<script id="em-compose" type="application/json">{"subject": "Wicked Cornhole - your Dual Pricing page, updated", "body": "Hi Ed,\n\nHere is your page, updated: https://proposals.allpropay.com/wicked-cornhole-6iejvd/\n\nPick a 10-minute slot from the page and we switch you on from there.\n\nChris", "draft_url": "https://mail.google.com/mail/?authuser=chris@allpropay.com#drafts?compose=1a257a65e2443789"}</script><script>
 /* Rep-browser flag (2026-10-19): only closers open the email-ready page, so mark this browser as
    a rep's and the proposal open beacon ignores it from now on. */
 try{localStorage.setItem("app_rep","1");}catch(e){}
