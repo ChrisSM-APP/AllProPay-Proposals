@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AllProPay Proposal | Glass & Mirror Inc</title>
+<title>Glass and Mirror Inc | Your October statement, line by line</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -491,9 +491,299 @@
   .rc-duo { display: flex; gap: 16px; align-items: stretch; }
   .rc-sep { display: block; width: 1px; background: rgba(255,255,255,.14); }
   .opt .rc-duo { margin-top: 10px; }
-  .opt .rc-col .pill { margin-bottom: 7px; }
+  .rc-col .pill { display: block; width: fit-content; white-space: nowrap; margin-bottom: 9px; text-shadow: none; }
+  .rc-duo > .rc-col:first-child { flex: 0 0 auto; }
+  /* sharper top card (Chris 2026-11-24): bigger solid pills that read at a glance, group labels */
+  .price-row .pill { font-size: 8pt; letter-spacing: 1px; padding: 5px 12px 4px; text-shadow: none; }
+  .price-row .pill-today { background: #3B4A66; color: #FFFFFF; border-color: #3B4A66; }
+  .price-row .pill-us { background: #00D4FF; color: #04111F; border-color: #00D4FF; }
+  .price-row .pc-label { margin-bottom: 9px; line-height: 1; }
+  .price-row .pc-label .pill { top: 0; }
+  .rc-grp { display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; font-size: 7.5pt; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase; color: #9FB0C9; margin-bottom: 11px; text-shadow: none; }
+  .rc-grp::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.16); }
+  .rc-grp-us { color: #00D4FF; }
+  .rc-grp-us::after { background: rgba(0,212,255,.40); }
+  @media screen and (max-width: 640px) { .rc-duo { gap: 10px; } .rc-duo .rc-num { font-size: 18pt; white-space: nowrap; } }
   .opt .rc-us .rc-num { color: var(--cyan); text-shadow: 0 0 14px rgba(0,212,255,.45); }
   @media print { .rc-num { font-size: 17pt; } .rc-money { font-size: 8pt; } }
+</style>
+<style id="top-card-v2">
+  .hero .price-cell { text-align: center; }
+  .hero .rc-grp { justify-content: center; }
+  .hero .rc-grp::before { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.16); }
+  .hero .rc-grp-us::before { background: rgba(0,212,255,.40); }
+  .hero .rc-col { display: block; }
+  .hero .rc-col .pill, .hero .pc-label .pill { margin-left: auto; margin-right: auto; }
+  .hero .pc-label .pill { display: block; width: fit-content; }
+  .hero .rc-duo { justify-content: center; }
+  .hero .rc-duo > .rc-col, .hero .rc-duo > .rc-col:first-child { flex: 1 1 0; }
+  .hero .rc-lane { display: block; font-family: 'Montserrat', sans-serif; font-size: 8.5pt; font-weight: 700;
+    color: #FFB4B4; margin-top: 4px; letter-spacing: 0; text-shadow: none; }
+  .hero .rc-lane:first-of-type { margin-top: 7px; }
+  .hero .rc-zero { color: #4DFFA6; text-shadow: 0 0 10px rgba(77,255,166,.5); }
+  .hero .rc-duo-them .rc-num { white-space: nowrap; }
+  @media screen and (min-width: 641px) {
+    .hero .price-row:has(.rc-duo-them) { grid-template-columns: 1fr 1fr; }
+    .hero .price-row:has(.rc-duo-them) .rc-num { font-size: 17pt; white-space: nowrap; }
+  }
+  @media screen and (max-width: 640px) { .hero .rc-duo-them .rc-num { font-size: 14pt; } }
+  /* sweep fixes, Chris 2026-11-25. D1/D2: our two programs side by side keep the whole Cost+ rate on one
+     line at phone and computer width. D11: no single word alone on the last line. D12: no empty rows. */
+  .hero .rc-duo .rc-num { white-space: nowrap; }
+  @media screen and (min-width: 641px) { .hero .rc-duo:not(.rc-duo-them) .rc-num { font-size: 19pt; }
+    .hero .rc-duo:not(.rc-duo-them) .rc-num.rc-long { font-size: 16pt; } }
+  @media screen and (max-width: 640px) { .hero .rc-duo:not(.rc-duo-them) .rc-num { font-size: 14pt; }
+    .hero .rc-duo:not(.rc-duo-them) .rc-num.rc-long { font-size: 12pt; } }
+  .hero .rc-money, .hero .rc-grp { text-wrap: balance; }
+  .hero .pc-sub:empty, .hero .rc-money:empty { display: none; }
+  .hero .rc-money.rc-pink { color: #FFFFFF; }
+  .hero .rc-money.rc-pink .rc-bad { color: #FFB4B4; }
+  .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
+  .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
+  /* the blank that stands in for a missing pill on their side (Chris 2026-12-08) */
+  .hero .rc-gap .pill { visibility: hidden; border: 1px solid transparent; }
+  @media screen and (max-width: 640px) { .hero .rc-gap { display: none !important; } }
+</style><style id="top-card-mirror">
+  .hero .rc-money.rc-mirror { font-size: 13pt; margin-top: 4px; }
+  /* the rate stays centred over its label; the chip hangs off its right side (Chris 2026-12-04) */
+  .hero .rc-nw { position: relative; display: inline-block; }
+  .hero .rc-nw .chip { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 10px; }
+</style>
+<style id="stmt-css">
+/* BD_CSS_START */
+  /* ==== statement breakdown components (match pass 2026-11-23) ==== */
+  .top-paper.bd-top { padding-bottom: 0; }
+  .bd-meta { font-size: 9pt; color: var(--muted); margin-top: 6px; }
+  .section { margin-bottom: 26px; }
+  .section > p { font-size: 9.5pt; }
+  /* section headings read like the proposal's .sec-label */
+  .section-header { font-family: 'Montserrat', sans-serif; font-size: 9pt; font-weight: 700; color: var(--blue);
+    letter-spacing: .14em; text-transform: uppercase; margin: 18px 0 8px; padding: 0; border: 0; }
+  .hero-note { font-size: 8pt; color: var(--muted); margin: 8px 2px 0; line-height: 1.5; }
+  /* month at a glance: one strip, three figures (was three tiles + a green band) */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--mid-gray); border-radius: 12px; overflow: hidden; }
+  .stat-row .stat-cell, .stat-row .stat-cell:nth-child(odd) { background: transparent; border: 0; border-left: 1px solid var(--mid-gray); border-radius: 0; padding: 12px 16px; }
+  .stat-row .stat-cell:first-child { border-left: 0; }
+  .stat-label { font-family: 'Montserrat', sans-serif; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .stat-value { font-family: 'Montserrat', sans-serif; font-size: 16pt; font-weight: 800; color: var(--navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat-value.danger { color: #B4234A; }
+  .stat-sub { font-size: 8pt; color: var(--muted); margin-top: 3px; }
+  .content .section table, .content table.sxs { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .content .section table th, .content table.sxs th { background: var(--navy); color: #fff; text-align: left; padding: 7px 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 8.5pt; }
+  .content .section table th.num, .content .section table td.num, .content table.sxs th.num, .content table.sxs td.num { text-align: right; }
+  .content .section table td, .content table.sxs td { padding: 6px 10px; border-bottom: 1px solid var(--mid-gray); }
+  tr.total-row td { font-weight: 700; background: var(--light-gray); border-top: 2px solid var(--navy); }
+  tr.group td { background: #EEF2FF; font-weight: 700; color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 8.5pt; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* side-by-side "Today vs AllProPay" grid (2026-08-27; colours Chris-approved 2026-11-13) */
+  .content table.sxs { font-size: 8.5pt; }
+  .content table.sxs th, .content table.sxs td { padding: 5px 8px; }
+  table.sxs th.band { text-align: center; font-size: 9pt; letter-spacing: 0.3px; border-left: 2px solid #fff; }
+  .content table.sxs th.band.b-lbl { background: var(--navy); }
+  .content table.sxs th.band.b-now { background: #64748B; }
+  .content table.sxs th.band.b-new { background: var(--blue); }
+  .content table.sxs th.band.b-alt { background: #2B5FD9; }
+  .content table.sxs th.sub { background: #E2E8F0; color: #334155; font-size: 7.5pt; letter-spacing: 0.4px; text-transform: uppercase; text-align: right; border-left: 2px solid #fff; }
+  .content table.sxs th.sub.first { text-align: left; }
+  table.sxs td.now { background: #F5F7FA; color: #5A6B85; text-align: right; border-left: 2px solid #fff; }
+  table.sxs td.new { background: #EFF6FF; color: var(--blue); font-weight: 700; text-align: right; border-left: 2px solid #fff; }
+  table.sxs td.alt { background: #F1F5FE; color: #1E3A8A; font-weight: 600; text-align: right; border-left: 2px solid #fff; }
+  table.sxs td.brand { font-weight: 600; color: var(--navy); }
+  table.sxs tr.total-row td.now { background: #E2E8F0; color: #334155; font-size: 10pt; }
+  table.sxs tr.total-row td.new { background: #E5EDFF; color: var(--blue); font-size: 10pt; }
+  table.sxs tr.total-row td.alt { background: #DCE6FB; color: #1E3A8A; font-size: 10pt; }
+  table.sxs td.alt.less { color: var(--blue); font-weight: 800; }
+  .sxs-save { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 20px; margin-top: 12px; }
+  .sxs-save .ss-label { font-family: 'Montserrat', sans-serif; font-size: 9pt; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.85; }
+  .sxs-save .ss-sub { font-size: 8pt; opacity: 0.75; margin-top: 2px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .sxs-save .ss-figure { font-family: 'Montserrat', sans-serif; font-size: 19pt; font-weight: 800; line-height: 1; color: #00D4FF; white-space: nowrap; }
+  .sxs-save.alt { background: #EEF3FD; color: #1E3A8A; border: 1px solid #A9C1F2; border-left: 4px solid #2B5FD9; padding: 10px 20px; margin-top: 8px; }
+  .sxs-save.alt .ss-label { opacity: 1; color: #2B5FD9; }
+  .sxs-save.alt .ss-sub { opacity: 1; color: #475C8F; }
+  .sxs-save.alt .ss-figure { font-size: 14pt; color: #1E3A8A; }
+  .flag { font-weight: 700; }
+  .flag.red { color: #B4234A; }
+  .flag.ok { color: var(--muted); font-weight: 500; }
+  .takeaways { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .takeaway { border: 1px solid var(--mid-gray); border-radius: 12px; padding: 12px 14px; }
+  .takeaway .t-num { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #0066FF 0%, #00D4FF 100%); color: #04111F; font-weight: 700; text-align: center; line-height: 22px; font-size: 9pt; margin-right: 8px; }
+  .takeaway .t-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10pt; color: var(--navy); }
+  .takeaway .t-body { font-size: 9pt; color: var(--text); margin-top: 6px; }
+  .content .note { font-size: 8pt; color: var(--muted); margin-top: 16px; line-height: 1.6; border-top: 1px solid var(--mid-gray); padding-top: 12px; }
+  .bd-booking { margin-top: 18px; }
+  .bd-booking .be-title { text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 10pt; color: #334155; margin-bottom: 8px; }
+  .bd-booking iframe { width: 100%; height: 620px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; display: block; }
+  .bd-booking .be-fallback { text-align: center; font-size: 8pt; color: var(--muted); margin-top: 8px; }
+  @media print {
+    .bd-booking { display: none !important; }
+    .sxs-save, table.sxs td, table.sxs th, .takeaway .t-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media screen and (max-width: 640px) {
+    .stat-row { grid-template-columns: 1fr; }
+    .stat-row .stat-cell, .stat-row .stat-cell:nth-child(odd) { border-left: 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .stat-row .stat-cell:first-child { border-top: 0; }
+    .sxs-save { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  /* phones: the wide grid scrolls inside its own section instead of crushing the figures */
+  @supports selector(:has(*)) {
+    @media screen and (max-width: 640px) {
+      .section:has(> table.sxs) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .section:has(> table.sxs) > table.sxs { min-width: 600px; }
+    }
+  }
+  @media screen {
+    .bd-meta, .hero-note { color: #9FB0C9; }
+    .content .section-header { color: #00D4FF; border: 0; }
+    .stat-row { border-color: rgba(255,255,255,0.10); background: linear-gradient(160deg, #121C30, #0E1628); }
+    .stat-row .stat-cell, .stat-row .stat-cell:nth-child(odd) { background: transparent; border-color: rgba(255,255,255,0.08); }
+    .stat-label, .stat-sub { color: #9FB0C9; }
+    .stat-value { color: #FFFFFF; }
+    .stat-value.danger { color: #FFB4B4; }
+    .flag.red { color: #FFB4B4; }
+    .content .section table th, .content table.sxs th.band.b-lbl { background: rgba(255,255,255,0.06); color: #FFFFFF; }
+    .content .section table td, .content table.sxs td { border-color: rgba(255,255,255,0.08); }
+    tr.group td { background: rgba(255,255,255,0.06); color: #FFFFFF; }
+    tr.total-row td { background: rgba(0,102,255,0.14); color: #FFFFFF; border-top-color: rgba(0,212,255,0.35); }
+    /* column lines stay white top to bottom (Chris 2026-11-13: "keep them all white") */
+    table.sxs td.now, table.sxs tr.total-row td.now { background: rgba(255,255,255,0.04); color: #9FB0C9; border-left-color: #FFFFFF; }
+    table.sxs td.new, table.sxs tr.total-row td.new { background: rgba(0,102,255,0.16); color: #00D4FF; border-left-color: #FFFFFF; }
+    /* one blue family (Chris 2026-11-24: "the different blues still seem a little odd"): both of our
+       columns share the brand blue header and one cell tint; the white column lines tell them apart. */
+    .content table.sxs th.band.b-new, .content table.sxs th.band.b-alt { background: #0052FF; }
+    table.sxs td.alt { background: rgba(0,102,255,0.16); color: #FFFFFF; font-weight: 700; border-left-color: #FFFFFF; }
+    table.sxs tr.total-row td.new, table.sxs tr.total-row td.alt { background: rgba(0,102,255,0.30); border-left-color: #FFFFFF; }
+    table.sxs tr.total-row td.alt { color: #FFFFFF; }
+    table.sxs td.alt.less, table.sxs tr.total-row td.alt.less { color: #00D4FF; font-weight: 800; }
+    .content table.sxs th.sub { background: rgba(255,255,255,0.04); color: #9FB0C9; }
+    table.sxs td.brand { color: #FFFFFF; }
+    .sxs-save { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%); border: 1px solid rgba(0,212,255,0.25); }
+    .sxs-save.alt { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%); color: #FFFFFF; border: 1px solid rgba(0,212,255,0.25); padding: 12px 20px; }
+    .sxs-save.alt .ss-label { color: #FFFFFF; }
+    .sxs-save.alt .ss-figure { color: #00D4FF; font-size: 19pt; }
+    .sxs-save.alt .ss-sub { color: #DCE6FB; }
+    .takeaway { border-color: rgba(255,255,255,0.10); background: linear-gradient(160deg, #121C30, #0E1628); }
+    .takeaway .t-title { color: #FFFFFF; }
+    .takeaway .t-body { color: #C9D3E3; }
+    .bd-booking .be-title { color: #F5F7FA; }
+    .bd-booking iframe { border: 1px solid rgba(255,255,255,0.08); }
+    .bd-booking .be-fallback { color: #9FB0C9; }
+    .bd-booking .be-fallback a { color: #00D4FF; }
+  }
+  /* figures never break mid-number on a phone; the table scrolls sideways instead (2026-11-24) */
+  .content .section td.num, .content .section th.num, table.sxs td.now, table.sxs td.new, table.sxs td.alt, table.sxs th.sub { white-space: nowrap; }
+  /* 2026-11-24 (Chris): no column lines except ONE white line where each group starts: their
+     processor, our Cost+, our Dual Pricing. The build marks those cells .sepl, puts Dual Pricing
+     last so Cost+ sits beside their pricing, and colours each compared figure: .c-bad = the side
+     that costs more, .c-good = the side that costs less, .c-vol = their volume (plain white).
+     Replaces the 2026-11-13 all-white column lines. */
+  table.sxs th.band, .content table.sxs th.sub, table.sxs td.now, table.sxs td.new, table.sxs td.alt { border-left: 0 !important; }
+  .content table.sxs th.sepl, .content table.sxs td.sepl { border-left: 2px solid #FFFFFF !important; }
+  table.sxs td.c-bad { color: #B4234A !important; }
+  table.sxs td.c-good { color: #0F7B4F !important; }
+  @media screen {
+    table.sxs td.c-vol { color: #FFFFFF !important; }
+    table.sxs td.c-bad { color: #FFB4B4 !important; }
+    table.sxs td.c-good { color: #86E3B4 !important; }
+    /* ours and lower, shown in our own cyan: "% less", Dual Pricing, and our totals (Chris 2026-11-24) */
+    table.sxs td.c-ours { color: #00D4FF !important; }
+  }
+  table.sxs td.c-ours { font-weight: 800; }
+  /* every group header sits on one line (Chris 2026-11-24); phones scroll the grid sideways anyway */
+  .content table.sxs th.band { white-space: nowrap; font-size: 8.5pt; letter-spacing: 0; }
+  .content table.sxs th.band.b-lbl { white-space: normal; }
+  .content table.sxs th, .content table.sxs td { padding-left: 6px; padding-right: 6px; }
+  .content table.sxs th.sub { letter-spacing: 0; }
+  /* a grid with one header row (the itemized table) centres its figures */
+  table.sxs td.c-ctr, .content table.sxs th.c-ctr { text-align: center !important; }
+  @media screen {
+    .sxs-save:not(.alt) .ss-figure { color: #86E3B4; }
+    /* totals get the glow the AllProPay boards use on their numbers (Chris 2026-11-24: "a bit of pop/shine") */
+    .sxs-save .ss-figure { text-shadow: 0 0 18px rgba(0,212,255,.60), 0 0 2px rgba(0,212,255,.35); }
+    .sxs-save:not(.alt) .ss-figure { text-shadow: 0 0 18px rgba(134,227,180,.55), 0 0 2px rgba(134,227,180,.35); }
+    table.sxs tr.total-row td.c-ours { text-shadow: 0 0 14px rgba(0,212,255,.60); }
+    table.sxs tr.total-row td.c-good { text-shadow: 0 0 14px rgba(134,227,180,.55); }
+    table.sxs tr.total-row td.c-bad { text-shadow: 0 0 14px rgba(255,180,180,.40); }
+  }
+  .ss-prog { color: var(--blue); }
+  @media screen {
+    .content table.sxs th.sub { color: #FFFFFF; }
+    .ss-prog { color: #00D4FF; }
+  }
+  .content table.sxs tr.ph-only { display: none; }   /* the phone's own group-header row */
+  /* Phones (Chris 2026-11-24: "I only see Electronic Payments, I don't see AllPro"): no sideways
+     scroll. The build marks volume, the rate columns and "% less" .ph-hide, so a phone shows the
+     card, what they charged, what Cost+ costs and Dual Pricing. The full grid shows from 641px up
+     (a phone held sideways, a tablet, a desktop). */
+  @media screen and (max-width: 640px) {
+    .section:has(> table.sxs) { overflow-x: visible !important; }
+    .section:has(> table.sxs) > table.sxs, .content table.sxs { min-width: 0 !important; }
+    .content table.sxs .ph-hide, .content table.sxs tr.ph-off { display: none !important; }
+    .content table.sxs tr.ph-only { display: table-row !important; }
+    .content table.sxs th.sepl-ph, .content table.sxs td.sepl-ph { border-left: 2px solid #FFFFFF !important; }
+    .content table.sxs th.band { white-space: normal; font-size: 7.5pt; line-height: 1.25; }
+    .content table.sxs th, .content table.sxs td { padding-left: 5px; padding-right: 5px; font-size: 8pt; }
+    .content table.sxs th.sub { font-size: 6.5pt; }
+    table.sxs tr.total-row td.now, table.sxs tr.total-row td.new, table.sxs tr.total-row td.alt { font-size: 8.5pt !important; }
+    .content table.sxs td.now, .content table.sxs td.new, .content table.sxs td.alt { text-align: center !important; }
+    .content table.sxs th.sub { text-align: center !important; }
+    .content table.sxs th.sub.first { text-align: left !important; }
+  }
+  /* 2026-11-24 (Chris: "Fix all three"). The proposal CSS lets every td break between letters
+     (overflow-wrap: anywhere). Beside nowrap figures that crushed the first column of a four- or
+     five-column table to one letter per line on a phone. Names break at words only. */
+  .content .section table td:first-child, .content .section table th:first-child,
+  .content table.sxs td.brand, .content table.sxs th.b-lbl { overflow-wrap: normal; word-break: normal; }
+  @media screen and (max-width: 640px) {
+    /* card-mix table: small enough that five columns fit without a sideways scroll */
+    .content .section .tbl-scroll table th, .content .section .tbl-scroll table td { padding: 6px 4px; font-size: 7.5pt; }
+    .content .section .tbl-scroll table th { font-size: 6.5pt; white-space: normal !important; overflow-wrap: normal; word-break: normal; vertical-align: bottom; }
+  }
+  @supports selector(:has(*)) {
+    @media screen and (max-width: 640px) {
+      /* itemized table with a "What it is" column: a phone shows the line, their figure and ours */
+      .content table.sxs:has(th.b-lbl + th.b-lbl) tr > :nth-child(2):not(:last-child) { display: none !important; }
+      .content table.sxs:has(th.b-lbl + th.b-lbl) tr > :nth-child(3) { border-left: 2px solid #FFFFFF !important; }
+    }
+  }
+  @media print {
+    /* a heading never sits alone at the foot of a page, and a table or a row never splits */
+    .section-header, .section-header + p, .sec-label, tr.group { break-after: avoid; page-break-after: avoid; }
+    .content .section table, .content table.sxs, .tbl-scroll, .sxs-save, .takeaway, .stat-row { break-inside: avoid; page-break-inside: avoid; }
+    .content .section table tr { break-inside: avoid; page-break-inside: avoid; }    .section-header + p { break-inside: avoid; page-break-inside: avoid; orphans: 4; widows: 4; }
+  }
+  /* ==== end statement breakdown components ==== */
+
+  /* one-page statement layout (2026-11-24) */
+  .chart-card + .insight { font-size: 12.5pt; padding: 18px 22px; line-height: 1.6; }
+  .chart-card + .insight strong:last-of-type { text-decoration: none; padding-bottom: 6px;
+    background: linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,.28) 100%) no-repeat 0 100% / 100% 3px; }
+  details.stmt { margin: 12px 0 28px; border-radius: 16px; border: 1px solid #0052FF; overflow: hidden; }
+  details.stmt > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; padding: 22px 26px; background: linear-gradient(90deg, #0052FF 0%, #0A84FF 100%); color: #FFFFFF; }
+  details.stmt > summary::-webkit-details-marker { display: none; }
+  details.stmt .st-t { display: block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13.5pt; line-height: 1.2; white-space: normal; }
+  details.stmt > summary > :first-child { min-width: 0; }
+  details.stmt .st-btn { white-space: nowrap; }
+  details.stmt .st-s { display: block; font-size: 10pt; opacity: .92; margin-top: 4px; }
+  details.stmt .st-btn { flex: none; background: #FFFFFF; color: #0052FF; font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 13pt; border-radius: 999px; padding: 14px 30px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  details.stmt .st-btn .st-close, details.stmt[open] .st-btn .st-open { display: none; }
+  details.stmt[open] .st-btn .st-close { display: inline; }
+  details.stmt > .stmt-in { padding: 10px 10px 12px; }
+  /* hero money lines (Chris 2026-11-24): "about" in white, our monthly figure in a soft green against their pink */
+  .rc-abt { color: #FFFFFF; }
+  .rc-good { color: #86E3B4; }
+  /* the booking calendar is tall and pushed the page past the application button; it opens on request */
+  details.book-fold { margin-top: 16px; text-align: center; }
+  details.book-fold > summary { cursor: pointer; list-style: none; display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 10.5pt; color: #FFFFFF; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 11px 24px; }
+  details.book-fold > summary::-webkit-details-marker { display: none; }
+  details.book-fold[open] > summary { margin-bottom: 12px; }
+  details.book-fold .be-title { display: none; }
+  @media screen and (max-width: 640px) { details.stmt > .stmt-in { padding: 6px 10px 10px; } details.stmt .st-t { font-size: 13pt; white-space: normal; }
+    details.stmt > summary { flex-direction: column; align-items: flex-start; padding: 18px; } details.stmt .st-btn { align-self: stretch; text-align: center; } }
+  @media print { details.stmt { border: 0; } details.stmt > summary, details.book-fold { display: none; } details.stmt > .stmt-in { padding: 0; } }
 </style>
 </head>
 <body>
@@ -509,71 +799,101 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Melissa, thanks for taking my call this morning. Here is the Worldpay fee information I promised, in writing.</p><p>Worldpay is adding a new yearly system fee of up to $755 and raising its batch fee to $0.35, and the notice gives you 90 days to decide. With me there is no yearly fee and no batch fee, and your QuickBooks invoicing stays the same.</p><p>Send me one photo of your statement's fee page and I fill in your side.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
+  <div class="open-note"><p>Melissa, thanks for sending your statements so fast, and I hope you are feeling better.</p><p>I re-ran your October statement line by line at my pricing. Worldpay charged $2,020.32 on $38,592 in card sales. The same October with me comes to $1,079.97. That is about $11,284 less per year in fees, and it is before the new Worldpay yearly fee and batch fee we talked about.</p><p>Your terminal, payment links and QuickBooks sync are all in the $20 a month.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Melissa &middot; November 12, 2026</div>
-      <h1 class="merchant-h">Glass & Mirror Inc</h1>
+      <div class="eyebrow">Prepared for Melissa &middot; December 9, 2026</div>
+      <h1 class="merchant-h">Glass and Mirror Inc</h1>
     </div>
 
     <div class="hero">
-      <div class="hero-eyebrow">AllProPay Cost+ Rate</div>
-      <h2>Keep your QuickBooks invoicing and skip Worldpay's new fees.</h2>
+      <h2>About <span style="color:#4DFFA6;text-shadow:0 0 10px rgba(77,255,166,.45)">$11,284</span> less per year in fees.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="pc-label"><span class="pill pill-today">Worldpay</span> </div>
-          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">Up to $755 a year</span><span class="rc-lbl">New on your account</span><span class="rc-money rc-pink">new system fee, plus $0.35 a batch</span></span></div>
+          <div class="rc-grp">Worldpay</div><div class="pc-label"><span class="pill pill-today">Cost+</span> </div>
+          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">5.24%</span><span class="rc-lbl">October fees</span><span class="rc-money rc-pink rc-mirror"><span class="rc-bad">$2,020.32</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
-          <div class="pc-label"><span class="pill pill-us">AllProPay Cost+ Rate</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">0.40% + $0.05</span><span class="rc-lbl">Cost+ rate</span><span class="rc-money">plus $20 a month, $0 a year, $0 a batch</span></span></div>
+          <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Cost+</span> </div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num"><span class="rc-nw">2.80%<span class="chip">84% less</span></span></span><span class="rc-lbl">October fees</span><span class="rc-money rc-mirror"><span class="rc-good">$1,079.97</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
-      
+      <div class="hero-extra">Both sides are your $38,592 in October card sales. On every card you pay what Visa, Mastercard, Discover and American Express charge, at cost, plus a flat 0.40% and $0.05 a sale. $20 a month covers the account: terminal, payment links, invoicing and virtual terminal. Nothing else sits on top.</div>
     </div>
 
     
 
-    
+    <div class="chart-card"><div class="cc-title">What Worldpay adds on top</div><table class="bar-chart"><tr><td class="bc-label">Worldpay</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value">$1,110</td></tr><tr><td class="bc-label us">AllProPay</td><td class="bc-track"><div class="bc-bar us" style="width:16%"></div></td><td class="bc-value us">$180</td></tr></table><div class="cc-note">$900.25 of your October is what the card brands charge at every processor. The bars are the rest, the part a processor controls.<br>Worldpay's one $10.00 chargeback fee is not in the bars. It is in Worldpay's total above.</div></div>
 
-    <div class="insight">You pay what each card really costs plus a flat <strong>0.40% and $0.05</strong> a sale, with no yearly system fee and no batch fee.</div>
+    <div class="insight">Of October's $2,020.32, $900.25 is set by the card brands at every processor and $10.00 is one chargeback fee; what Worldpay adds on top goes from <strong>$1,110.07</strong> to <strong>$179.72</strong> with me, <strong>about 84% less</strong>, about <span style="color:#4DFFA6;text-shadow:0 0 10px rgba(77,255,166,.45)">$11,284</span> less per year.</div>
 
-    <div class="sec-label">From our call</div>
-    <ul class="call-list">
-      <li>Still with Worldpay, and you had not seen the new yearly system fee on your statement yet.</li><li>Cards on a terminal at the shop, with invoicing kept separate in QuickBooks.</li><li>About $10,000 to $20,000 a month in card sales.</li>
-    </ul>
+    <div class="section">
+      <div class="section-header">Your October statement, decoded</div>
+      <div class="stat-row">
+        <div class="stat-cell"><div class="stat-label">Card sales submitted</div><div class="stat-value">$38,592</div><div class="stat-sub">107 card sales, about $361 each</div></div>
+        <div class="stat-cell"><div class="stat-label">Total fees charged</div><div class="stat-value danger">$2,020.32</div><div class="stat-sub">The ACH debit on page 1</div></div>
+        <div class="stat-cell"><div class="stat-label">Effective rate</div><div class="stat-value danger">5.24%</div><div class="stat-sub">Every card, every fee, all in.</div></div>
+      </div>
+      </div>
 
-    
+    <details class="stmt" id="statement"><summary><span><span class="st-t">Your October statement, line by line</span><span class="st-s">Card mix, every fee, and my pricing next to yours</span></span><span class="st-btn"><span class="st-open">See the comparison &#9662;</span><span class="st-close">Close &#9652;</span></span></summary><div class="stmt-in"><div class="section"><div class="insight"><strong>More than half of your fees stayed with Worldpay.</strong> Of October's $2,020.32, $900.25 is interchange and card brand fees, set by Visa, Mastercard, Discover and American Express and charged the same way at every processor. $10.00 is the fee on one chargeback. Worldpay added the other $1,110.07 on top: 1.50% on every card, 0.21% more in two volume fees, $405.58 in transaction risk fees, $0.15 a sale and $28.50 in fixed fees. That is the only part a processor controls, and I cut it by about 84%.</div>
+    </div>
+<div class="section">
+      <div class="section-header">Where your volume came from</div>
+      <div class="tbl-scroll">
+      <table class="bd-table">
+        <thead>
+          <tr><th>Card brand</th><th class="num">Card sales</th><th class="num">Sales</th><th class="num">Share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Visa</td><td class="num">$17,154.76</td><td class="num">59</td><td class="num">44.45%</td></tr><tr><td>Mastercard</td><td class="num">$13,013.29</td><td class="num">36</td><td class="num">33.72%</td></tr><tr><td>American Express</td><td class="num">$4,689.23</td><td class="num">10</td><td class="num">12.15%</td></tr><tr><td>Discover</td><td class="num">$3,735.10</td><td class="num">2</td><td class="num">9.68%</td></tr><tr class="total-row"><td>Total</td><td class="num">$38,592.38</td><td class="num">107</td><td class="num">100%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="insight"><strong>Visa and Mastercard were 78% of your October.</strong> Your average sale was about $361. With Worldpay, Mastercard cost you 5.52% all in and Visa 5.04%. The card brands' own share of those sales was under 2.6%; the rest was Worldpay.</div>
+    </div>
 
-    
+    <div class="section"><div class="section-header">Line by Line: Today vs AllProPay</div><table class="sxs"><thead><tr class="ph-off"><th class="band b-lbl">Your statement</th><th class="sepl band b-now" colspan="3">Worldpay</th><th class="sepl band b-alt" colspan="3">AllProPay</th></tr><tr class="ph-only"><th class="band b-lbl">Your statement</th><th class="sepl band b-now">Worldpay</th><th colspan="2" class="sepl band b-alt">AllProPay</th></tr><tr><th class="sub first">Card type</th><th class="sepl ph-hide sub">Volume</th><th class="ph-hide sub">Your rate</th><th class="sepl-ph sub">You paid</th><th class="sepl ph-hide sub">Your rate</th><th class="sepl-ph sub">You pay</th><th class="sub">Markup, % less</th></tr></thead><tbody><tr><td class="brand">Visa</td><td class="sepl ph-hide c-vol now">$17,154.76</td><td class="ph-hide c-vol now">5.04%</td><td class="sepl-ph c-bad now">$863.88</td><td class="sepl ph-hide c-vol alt">2.63%</td><td class="sepl-ph c-good alt">$451.94</td><td class="c-ours alt less">86% less</td></tr><tr><td class="brand">Mastercard</td><td class="sepl ph-hide c-vol now">$13,013.29</td><td class="ph-hide c-vol now">5.52%</td><td class="sepl-ph c-bad now">$717.75</td><td class="sepl ph-hide c-vol alt">2.99%</td><td class="sepl-ph c-good alt">$388.68</td><td class="c-ours alt less">86% less</td></tr><tr><td class="brand">American Express</td><td class="sepl ph-hide c-vol now">$4,689.23</td><td class="ph-hide c-vol now">5.12%</td><td class="sepl-ph c-bad now">$240.17</td><td class="sepl ph-hide c-vol alt">2.73%</td><td class="sepl-ph c-good alt">$128.00</td><td class="c-ours alt less">86% less</td></tr><tr><td class="brand">Discover</td><td class="sepl ph-hide c-vol now">$3,735.10</td><td class="ph-hide c-vol now">3.85%</td><td class="sepl-ph c-bad now">$143.97</td><td class="sepl ph-hide c-vol alt">2.30%</td><td class="sepl-ph c-good alt">$86.00</td><td class="c-ours alt less">80% less</td></tr><tr><td class="brand">Per-sale fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$16.05</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$5.35</td><td class="c-ours alt less">67% less</td></tr><tr><td class="brand">Monthly fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$28.50</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$20.00</td><td class="c-ours alt less">30% less</td></tr><tr><td class="brand">Chargeback fee, one</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$10.00</td><td class="sepl ph-hide alt"></td><td class="sepl-ph alt"></td><td class="alt less"></td></tr><tr class="total-row"><td class="brand">October</td><td class="sepl ph-hide c-vol now">$38,592.38</td><td class="ph-hide c-bad now">5.24%</td><td class="sepl-ph c-bad now">$2,020.32</td><td class="sepl ph-hide c-ours alt">2.80%</td><td class="sepl-ph c-good alt">$1,079.97</td><td class="c-ours alt less">84% less</td></tr></tbody></table><div class="sxs-save alt"><div><div class="ss-label">On top of card cost, with <span class="ss-prog">AllProPay</span></div><div class="ss-sub">Same month. $1,110.07 today, $179.72 with me. The 1.50% rate, the two extra volume fees and the transaction risk fees become one flat 0.40%. $0.15 a sale becomes $0.05. Three fixed fees become one $20 fee. With Worldpay's $10.00 chargeback fee, that is $940.35 a month back, about $11,284 a year.</div></div><div class="ss-figure">84% less</div></div><p class="note">Everything in the Worldpay column is lifted straight off your October statement. It adds back to the $2,020.32 debited, one $10.00 chargeback fee included. The AllProPay column keeps your interchange and card brand fees exactly as printed and replaces only what Worldpay adds on top with mine. "Markup, % less" compares that added part on each card, today and with me, not the whole bill. Each card row carries its share of Worldpay's two volume fees (0.06% and 0.15%) and its own transaction risk fee. Monthly fees today are Saferpayments Basic, the location fee and the terminal fee; with me it is one $20 monthly fee.</p></div>
 
-    
+    <div class="section"><div class="section-header">Every Fee, Itemized</div><p style="margin-bottom:12px">This is your October taken apart. I have grouped it by who sets the price, so you can check each line against the pages you already have.</p><table class="sxs"><thead><tr><th class="band b-lbl" style="text-align:left">What it is</th><th class="sepl band b-now" style="text-align:center;">Worldpay</th><th class="sepl band b-alt" style="text-align:center;">AllProPay</th></tr></thead><tbody><tr class="group"><td colspan="3">Set by the card brands, the same at every processor: $900.25 (2.33% of your sales)</td></tr><tr><td class="brand">Interchange (card-issuing banks, and American Express's own rate)</td><td class="sepl c-ctr c-vol now">$833.45</td><td class="sepl c-ctr c-vol alt">$833.45</td></tr><tr><td class="brand">Card brand assessments and network fees</td><td class="sepl c-ctr c-vol now">$66.80</td><td class="sepl c-ctr c-vol alt">$66.80</td></tr><tr class="group"><td colspan="3">Added on top by the processor: $1,110.07 today, $179.72 with me (84% less)</td></tr><tr><td class="brand">Processing fees: 1.50% on every card today, 0.40% with me</td><td class="sepl c-ctr c-bad now">$578.89</td><td class="sepl c-ctr c-good alt">$154.37</td></tr><tr><td class="brand">Transaction risk fees</td><td class="sepl c-ctr c-bad now">$405.58</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Network and processor access fee, 0.15%</td><td class="sepl c-ctr c-bad now">$57.89</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Monthly discount adjustment, 0.06%</td><td class="sepl c-ctr c-bad now">$23.16</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Transaction fees: $0.15 a sale today, $0.05 with me, 107 sales</td><td class="sepl c-ctr c-bad now">$16.05</td><td class="sepl c-ctr c-good alt">$5.35</td></tr><tr><td class="brand">Saferpayments Basic; one monthly fee with me</td><td class="sepl c-ctr c-bad now">$24.95</td><td class="sepl c-ctr c-good alt">$20.00</td></tr><tr><td class="brand">Signature merchant location fee</td><td class="sepl c-ctr c-bad now">$2.50</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Terminal fee</td><td class="sepl c-ctr c-bad now">$1.05</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Chargeback service fee, one</td><td class="sepl c-ctr c-bad now">$10.00</td><td class="sepl c-ctr alt"></td></tr><tr class="total-row"><td class="brand">October total</td><td class="sepl c-ctr c-bad now">$2,020.32</td><td class="sepl c-ctr c-good alt">$1,079.97</td></tr></tbody></table><p class="note">Why the rate is what it is: the card brands' share of your October was 2.33%. Worldpay's own charges added another 2.88% on top, and that is the part I lower.</p></div>
+
+    <div class="section">
+      <div class="section-header">What this means</div>
+      <div class="takeaways">
+        <div class="takeaway"><span class="t-num">1</span><span class="t-title">Worldpay is adding fees, not taking them off.</span><div class="t-body">The Worldpay notice we went over in November adds a yearly system fee of up to $755 and raises the batch fee to $0.35. Neither one is in these October numbers. With me, $20 a month is the only fixed fee, and it is in writing.</div></div>
+<div class="takeaway"><span class="t-num">2</span><span class="t-title">$405.58 in transaction risk fees in one month.</span><div class="t-body">That one line was more than 1% of your October sales. With me there is no risk fee, no access fee and no adjustment fee. Every card is its real cost plus a flat 0.40% and $0.05 a sale, about 84% less on top of card cost.</div></div>
+<div class="takeaway"><span class="t-num">3</span><span class="t-title">Online payments and QuickBooks, in the same $20.</span><div class="t-body">You told me you are now more interested in taking payments online. Payment links, invoicing and a virtual terminal come with the account, and card payments post into QuickBooks so nothing gets entered twice.</div></div>
+      </div>
+    </div>
+
+    </div></details>
+
 
     
 
     <div class="sec-label">The account</div>
     <table class="terms-table">
-      <tr><td>Your account</td><td>Your terminal keeps taking cards at the shop. Your QuickBooks invoices connect to the same account, so the way you invoice stays the same, priced at the Cost+ Rate above.</td></tr>
+      <tr><td>Your account</td><td>A terminal for the shop with tap and Apple Pay, plus payment links, invoicing and a virtual terminal for phone orders, all on one AllProPay account. Card payments post into QuickBooks, so nothing gets entered twice.</td></tr>
       <tr><td>Monthly fee</td><td>$20 a month. Nothing billed once a year.</td></tr>
-      <tr><td>Your rate</td><td>Each card's real network cost, plus a flat 0.40% and $0.05 a sale. Nothing else stacked on top of it.</td></tr><tr><td>Yearly, batch, PCI and statement fees</td><td>$0.00. I do not charge them.</td></tr>
+      <tr><td>Yearly, batch, risk, access and PCI fees</td><td>$0.00. I do not charge them.</td></tr>
       <tr><td>Funding to your bank</td><td>Next day, no charge</td></tr>
     </table>
 
-    <p class="promise"><span class="g-big">No contract.</span><span class="g-big">No cancellation fees.</span><span class="g-big">No surprises on your statement.</span><span class="g-line">If it is not what I told you on our call, you walk away. No fee, no argument.</span></p>
+    <p class="promise"><span class="g-big">No contract.</span><span class="g-big">No cancellation fees.</span><span class="g-big">No surprises on your statement.</span></p>
 
     <div class="cta-block">
-      <div class="ct-title">Text me one photo and I put your real number on this page</div>
-      <div class="ct-sub">The statement page that shows the fees is all I need. Ready now? Start the application below.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000015622410&x=20270111&s=488a6bf86730e64506a55311ace1bfca">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <div class="ct-title">Your real number is already here</div>
+      <div class="ct-sub">Your October statement is decoded and your number is on this page. Start the application below and I take it from there.</div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000015622410&x=20270207&s=5a4a0565ffffcd607185440519b89010">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
       <div class="ct-or">Questions first? Text or call me at <a href="tel:+19294934037" class="ca-phone">929-493-4037</a></div>
     </div>
 
-    <div class="booking-embed"><div class="be-title">Prefer to talk it through first? Pick a time.</div><iframe src="https://book.allpropay.com/portal-embed#/14701000000178006" title="Book a call with Carl Brown" loading="lazy"></iframe><div class="be-fallback">Widget not loading? <a href="https://book.allpropay.com/#/14701000000178006">Open the booking page</a>.</div></div>
+    <details class="book-fold"><summary>Prefer to talk it through first? Pick a time. &#9662;</summary><div class="booking-embed"><div class="be-title">Prefer to talk it through first? Pick a time.</div><iframe src="https://book.allpropay.com/portal-embed#/14701000000178006" title="Book a call with Carl Brown" loading="lazy"></iframe><div class="be-fallback">Widget not loading? <a href="https://book.allpropay.com/#/14701000000178006">Open the booking page</a>.</div></div></details>
 
   </div>
 
@@ -582,7 +902,7 @@
       <img src="AllProPay_Logo.jpg" alt="AllProPay">
       <span>AllProPay &middot; 800-807-0356 &middot; allpropay.com</span>
     </div>
-    <div class="fine">Blended-cost estimates are based on the volume and card mix you shared and are not a guarantee; actual cost depends on card mix and ticket size. No setup fee, no contract, no cancellation fee.</div>
+    <div class="fine">Figures are worked from your October 2026 Worldpay statement and are estimates; actual cost depends on card mix and ticket size. No setup fee, no contract, no cancellation fee.</div>
   </div>
 
 </div>
@@ -606,6 +926,12 @@ var a=document.querySelector("a.apply");
 if(a&&/^https?:/.test(a.href)){a.addEventListener("click",function(){try{ping(b.replace(/\/v$/,"/a")+"?p="+encodeURIComponent(m[1])+"&to="+encodeURIComponent(a.href));}catch(e){}});}
 ping(b+"?p="+encodeURIComponent(m[1]));
 }catch(e){}})();
+</script>
+<script>
+/* one-page statement fold: a link ending in #statement opens it; printing opens it. */
+(function(){try{var d=document.getElementById("statement");if(!d)return;
+if(location.hash==="#statement"){d.open=true;setTimeout(function(){d.scrollIntoView();},60);}
+window.addEventListener("beforeprint",function(){d.open=true;});}catch(e){}})();
 </script>
 </body>
 </html>
