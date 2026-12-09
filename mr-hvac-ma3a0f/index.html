@@ -541,6 +541,9 @@
   .hero .rc-money.rc-pink .rc-bad { color: #FFB4B4; }
   .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
   .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
+  /* the blank that stands in for a missing pill on their side (Chris 2026-12-08) */
+  .hero .rc-gap .pill { visibility: hidden; border: 1px solid transparent; }
+  @media screen and (max-width: 640px) { .hero .rc-gap { display: none !important; } }
 </style>
 <style id="lean-css">
   /* regular proposal, staple trims (2026-11-24 preview) */
@@ -571,27 +574,27 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Paulette, thanks for your time this morning. Here is the information I promised, in writing.</p><p>You pay what each card really costs plus a flat 0.40% and $0.05 a sale, and $25 a month covers the account, PCI included. Month to month, no contract.</p><p>I will call you Tuesday at 10:30, like we said.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
+  <div class="open-note"><p>Paulette, thanks for taking my call. Here is the pricing I promised, in writing.</p><p>At about 3% on $20,000 a month in card sales, Chase costs you about $600 a month. With me you pay what each card really costs plus a flat 0.40% and $0.05 a sale, about $530 a month all in, and $25 a month covers the account, PCI included.</p><p>I will call you Tuesday at 10:30, like we said.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Paulette &middot; December 8, 2026</div>
+      <div class="eyebrow">Prepared for Paulette &middot; December 9, 2026</div>
       <h1 class="merchant-h">Mr. HVAC</h1>
     </div>
 
     <div class="hero">
-      <h2>Real card cost plus 0.40%. Nothing hidden.</h2>
+      <h2>Pay what each card really costs, plus 0.40%.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="rc-grp">Chase</div>
-          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num rc-long">You pay the fee</span><span class="rc-lbl">Card fees, paid by you</span><span class="rc-money rc-pink">on about <span class="rc-bad">$20,000</span> a month in card sales</span></span></div>
+          <div class="rc-grp">Chase</div><div class="pc-label rc-gap" aria-hidden="true"><span class="pill">&nbsp;</span></div>
+          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">3%</span><span class="rc-lbl">Card fees, paid by you</span><span class="rc-money rc-pink"><span class="rc-abt">about</span> <span class="rc-bad">$600</span> on <span class="rc-bad">$20,000</span> in monthly sales</span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
           <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Cost+</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">0.40% + $0.05</span><span class="rc-lbl">Your rate</span><span class="rc-money">plus <span class="rc-good">$25</span> a month, PCI included</span></span></div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">0.40% + $0.05</span><span class="rc-lbl">Your rate</span><span class="rc-money">about <span class="rc-good">$530/mo</span>, all in</span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
@@ -610,7 +613,7 @@
     <table class="terms-table">
       <tr><td>Your account</td><td>Payments sync into QuickBooks, and one direct customer service manager looks after your account.</td></tr>
       <tr><td>Platform fee</td><td>$25 per month</td></tr>
-      <tr><td>Bank (ACH) payments</td><td>Capped at $10 a payment, however big the invoice.</td></tr><tr><td>Later on</td><td>Rather your customers cover the card fee? I move you to Dual Pricing, with no new contract.</td></tr>
+      <tr><td>Bank (ACH) payments</td><td>Capped at $10 a payment, however big the invoice.</td></tr><tr><td>Later on</td><td>Rather your customers cover the card fee? I can move you to Dual Pricing, with no new contract.</td></tr>
       <tr><td>Funding to your bank</td><td>Next day, no charge</td></tr>
     </table>
 
@@ -619,7 +622,7 @@
     <div class="cta-block">
       <div class="ct-title">Text me one photo and I put your real number on this page</div>
       <div class="ct-sub">The statement page that shows the fees is all I need. Ready now? Start the application below.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000018361870&x=20270206&s=936324e0f8bf79b06be9832c08d7a340">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000018361870&x=20270207&s=c69fd85f4307517d816c0fe33951e9dd">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
       <div class="ct-or">Questions first? Text or call me at <a href="tel:+19294934037" class="ca-phone">929-493-4037</a></div>
     </div>
 
