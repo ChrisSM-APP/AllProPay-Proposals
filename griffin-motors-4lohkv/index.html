@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Griffin Motors | Your October statement, line by line</title>
+<title>Griffin Motors | Your March statement, line by line</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
@@ -541,6 +541,14 @@
   .hero .rc-money.rc-pink .rc-bad { color: #FFB4B4; }
   .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
   .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
+  /* the blank that stands in for a missing pill on their side (Chris 2026-12-08) */
+  .hero .rc-gap .pill { visibility: hidden; border: 1px solid transparent; }
+  @media screen and (max-width: 640px) { .hero .rc-gap { display: none !important; } }
+</style><style id="top-card-mirror">
+  .hero .rc-money.rc-mirror { font-size: 13pt; margin-top: 4px; }
+  /* the rate stays centred over its label; the chip hangs off its right side (Chris 2026-12-04) */
+  .hero .rc-nw { position: relative; display: inline-block; }
+  .hero .rc-nw .chip { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 10px; }
 </style>
 <style id="stmt-css">
 /* BD_CSS_START */
@@ -763,6 +771,20 @@
   details.stmt .st-btn .st-close, details.stmt[open] .st-btn .st-open { display: none; }
   details.stmt[open] .st-btn .st-close { display: inline; }
   details.stmt > .stmt-in { padding: 10px 10px 12px; }
+  /* Chris 2026-12-09: Carl looked at the fold and did not see it opens. The closed fold now moves:
+     the button pulses a glow ring and the arrow nudges down, and both stop once it is open. */
+  details.stmt > summary { transition: filter .15s ease; }
+  details.stmt > summary:hover { filter: brightness(1.12); }
+  details.stmt > summary:hover .st-btn { transform: translateY(-2px); }
+  details.stmt .st-btn { transition: transform .15s ease; }
+  details.stmt .st-arw { display: inline-block; margin-left: 6px; }
+  details.stmt:not([open]) .st-btn { animation: stPulse 2.2s ease-out infinite; }
+  details.stmt:not([open]) .st-arw { animation: stNudge 1.1s ease-in-out infinite; }
+  @keyframes stPulse { 0% { box-shadow: 0 6px 20px rgba(0,0,0,.25), 0 0 0 0 rgba(255,255,255,.75); }
+    70% { box-shadow: 0 6px 20px rgba(0,0,0,.25), 0 0 0 14px rgba(255,255,255,0); }
+    100% { box-shadow: 0 6px 20px rgba(0,0,0,.25), 0 0 0 0 rgba(255,255,255,0); } }
+  @keyframes stNudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { details.stmt .st-btn, details.stmt .st-arw { animation: none !important; } }
   /* hero money lines (Chris 2026-11-24): "about" in white, our monthly figure in a soft green against their pink */
   .rc-abt { color: #FFFFFF; }
   .rc-good { color: #86E3B4; }
@@ -791,49 +813,58 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Haskell, thanks for sending pages 4 to 10 of your October statement. I re-ran it line by line at my pricing: $2,755.98 becomes $2,171.49. That is about $7,014 less per year, and nothing is passed to your customers.</p><p>Two things on those pages you should see. Page 9 says a $249 annual regulatory fee will appear on your October, November or December statement. With me that fee is $0. And your interchange is labeled pass-through, but every rate in it carries an extra 0.73%. In October that was $871.93.</p><p>Same cards, same counter, and your terminal stays.</p><p class="on-sign">Matt Butcher</p><p class="on-phone"><a href="tel:+19299303969">929-930-3969</a></p></div>
+  <div class="open-note"><p>Haskell, thanks for sending March. I re-ran it line by line at the same pricing as October: $2,177.00 becomes $1,743.98. That is about $5,196 less per year.</p><p>March was before your April increase. Page 9 of March announced it, and your October statement shows it: the markup inside your interchange went from 0.67% to 0.73%, and each authorization from $0.08 to $0.18. At October's rates the difference is about $7,014 a year.</p><p>For your staff, nothing changes at the counter, and nothing is added to your customers' bill.</p><p class="on-sign">Matt Butcher</p><p class="on-phone"><a href="tel:+19299303969">929-930-3969</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Haskell &middot; December 1, 2026</div>
+      <div class="eyebrow">Prepared for Haskell &middot; December 9, 2026</div>
       <h1 class="merchant-h">Griffin Motors</h1>
     </div>
 
     <div class="hero">
-      <h2>About <span style="color:#4DFFA6;text-shadow:0 0 10px rgba(77,255,166,.45)">$7,014</span> less per year in fees.</h2>
+      <h2>About <span style="color:#86E3B4;font-weight:800">$5,196</span> less per year in fees.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="rc-grp">Payments Hub</div>
-          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">2.31%</span><span class="rc-lbl">All in, October</span><span class="rc-money rc-pink"><span class="rc-bad">$2,755.98</span> on <span class="rc-bad">$119,443</span> in October sales</span></span></div>
+          <div class="rc-grp">Payments Hub</div><div class="pc-label rc-gap" aria-hidden="true"><span class="pill">&nbsp;</span></div>
+          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">1.99%</span><span class="rc-lbl">All in, March</span><span class="rc-money rc-pink rc-mirror"><span class="rc-bad">$2,177.00</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
           <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Cost+</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">0.30% + $0.06</span><span class="rc-lbl">Your rate</span><span class="rc-money"><span class="rc-good">$2,171.49</span> for the same October, all in</span></span></div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num"><span class="rc-nw">1.60%<span class="chip">54% less</span></span></span><span class="rc-lbl">All in, March</span><span class="rc-money rc-mirror"><span class="rc-good">$1,743.98</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
-      <div class="hero-extra">On every card you pay what Visa, Mastercard and Discover charge, at cost, plus a flat 0.30% and $0.06 a transaction, on its own line. Nothing else sits on top.</div>
+      <div class="hero-extra">Both sides are your $109,316 in March card sales. On every card you pay what Visa, Mastercard and Discover charge, at cost, plus a flat 0.30% and $0.06 a transaction, on its own line. Nothing else sits on top.</div>
     </div>
 
     
 
-    <div class="chart-card"><div class="cc-title">What Payments Hub adds</div><table class="bar-chart"><tr><td class="bc-label">In October</td><td class="bc-track"><div class="bc-bar" style="width:80%"></div></td><td class="bc-value">$989</td></tr><tr><td class="bc-label">With the $249 fee</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value">$1,238</td></tr><tr><td class="bc-label us">Cost+</td><td class="bc-track"><div class="bc-bar us" style="width:33%"></div></td><td class="bc-value us">$405</td></tr></table><div class="cc-note">$1,766.74 of October's $2,755.98 is what the card brands charge at every processor. The bars are the rest, the part a processor controls.<br>The middle bar is October plus the $249 regulatory fee page 9 says is coming.</div></div>
+    <div class="chart-card"><div class="cc-title">What Payments Hub adds</div><table class="bar-chart"><tr><td class="bc-label" style="color:#FFFFFF">March</td><td class="bc-track"><div class="bc-bar" style="width:81%"></div></td><td class="bc-value" style="color:#FFB4B4">$802.76</td></tr><tr><td class="bc-label" style="color:#FFFFFF">October</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value" style="color:#FFB4B4">$989.24</td></tr><tr><td class="bc-label us">Cost+ March</td><td class="bc-track"><div class="bc-bar us" style="width:37%"></div></td><td class="bc-value us" style="color:#86E3B4">$369.74</td></tr><tr><td class="bc-label us">Cost+ October</td><td class="bc-track"><div class="bc-bar us" style="width:41%"></div></td><td class="bc-value us" style="color:#86E3B4">$404.75</td></tr></table><div class="cc-note">$1,374.24 of March's $2,177.00 is what the card brands charge at every processor. The bars are the rest, the part a processor controls.<br>October is after the April increase that page 9 of your March statement announced.</div></div>
 
-    <div class="insight">Payments Hub kept <strong>$989.24</strong> of your October fees, most of it a 0.73% markup inside the interchange lines; with me that part is <strong>$404.75</strong>, about <strong>$7,014 less per year</strong>.</div>
+    <div class="insight">Payments Hub kept <strong>$802.76</strong> of your March fees, most of it a 0.67% markup inside the interchange lines; with me that part is <strong>$369.74</strong>, about <strong>$5,196 less per year</strong>.</div>
+
+    <div class="sec-label">What changes for your staff</div>
+    <ul class="call-list">
+      <li>At the counter: nothing. Same terminal, and tap, chip, swipe and keyed-in cards work the way they do now.</li><li>For your customers: nothing. No fee is added to their bill.</li><li>On your statement: card cost at cost, then my 0.30% and $0.06, and one $25 monthly fee. No software, PCI, gateway or regulatory fee.</li>
+    </ul>
+
+    
+
+    
 
     <div class="section">
-      <div class="section-header">Your October statement, decoded</div>
+      <div class="section-header">Your March statement, decoded</div>
       <div class="stat-row">
-        <div class="stat-cell"><div class="stat-label">Card sales submitted</div><div class="stat-value">$119,443</div><div class="stat-sub">316 card payments, about $378 each</div></div>
-        <div class="stat-cell"><div class="stat-label">Total fees charged</div><div class="stat-value danger">$2,755.98</div><div class="stat-sub">The Billing line in your deposit summary</div></div>
-        <div class="stat-cell"><div class="stat-label">Effective rate</div><div class="stat-value danger">2.31%</div><div class="stat-sub">Every card, every fee, all in.</div></div>
+        <div class="stat-cell"><div class="stat-label">Card sales submitted</div><div class="stat-value">$109,316</div><div class="stat-sub">249 card payments, about $439 each</div></div>
+        <div class="stat-cell"><div class="stat-label">Total fees charged</div><div class="stat-value danger">$2,177.00</div><div class="stat-sub">The Billing line in your deposit summary</div></div>
+        <div class="stat-cell"><div class="stat-label">Effective rate</div><div class="stat-value danger">1.99%</div><div class="stat-sub">Every card, every fee, all in.</div></div>
       </div>
       </div>
 
-    <details class="stmt" id="statement"><summary><span><span class="st-t">Your October statement, line by line</span><span class="st-s">Card mix, every fee, and my pricing next to yours</span></span><span class="st-btn"><span class="st-open">See the comparison &#9662;</span><span class="st-close">Close &#9652;</span></span></summary><div class="stmt-in"><div class="section"><div class="insight"><strong>About 64% of your fees are card cost.</strong> Of October's $2,755.98, $1,766.74 is interchange and card brand fees, set by Visa, Mastercard and Discover and charged the same way at every processor. Payments Hub kept $989.24: a 0.73% markup inside every interchange rate, $0.18 on each authorization, and three monthly fees. That is the only part a processor controls, and I cut it by about 59%.</div>
+    <details class="stmt" id="statement"><summary><span><span class="st-t">Your March statement, line by line</span><span class="st-s">Card mix, every fee, and my pricing next to yours</span></span><span class="st-btn"><span class="st-open">Open the comparison<span class="st-arw">&#9662;</span></span><span class="st-close">Close &#9652;</span></span></summary><div class="stmt-in"><div class="section"><div class="insight"><strong>About 63% of your fees are card cost.</strong> Of March's $2,177.00, $1,374.24 is interchange and card brand fees, set by Visa, Mastercard and Discover and charged the same way at every processor. Payments Hub kept $802.76: a 0.67% markup inside every interchange rate, $0.08 on each authorization, and three monthly fees. That is the only part a processor controls, and I cut it by 54%.</div>
     </div>
 <div class="section">
       <div class="section-header">Where your volume came from</div>
@@ -843,21 +874,21 @@
           <tr><th>Card brand</th><th class="num">Card sales</th><th class="num">Payments</th><th class="num">Share</th></tr>
         </thead>
         <tbody>
-          <tr><td>Visa</td><td class="num">$79,216.95</td><td class="num">208</td><td class="num">66.32%</td></tr><tr><td>Mastercard</td><td class="num">$38,138.97</td><td class="num">105</td><td class="num">31.93%</td></tr><tr><td>Discover</td><td class="num">$2,087.50</td><td class="num">3</td><td class="num">1.75%</td></tr><tr class="total-row"><td>Total</td><td class="num">$119,443.42</td><td class="num">316</td><td class="num">100%</td></tr>
+          <tr><td>Visa</td><td class="num">$70,948.11</td><td class="num">156</td><td class="num">64.90%</td></tr><tr><td>Mastercard</td><td class="num">$37,867.76</td><td class="num">92</td><td class="num">34.64%</td></tr><tr><td>Discover</td><td class="num">$500.00</td><td class="num">1</td><td class="num">0.46%</td></tr><tr class="total-row"><td>Total</td><td class="num">$109,315.87</td><td class="num">249</td><td class="num">100%</td></tr>
         </tbody>
       </table>
       </div>
-      <div class="insight"><strong>About 59% of your Visa sales cleared at Visa's higher keyed-in rate.</strong> $46,981.32 of Visa debit and prepaid cards paid 1.75% to 1.80% + $0.20 before any markup, against 0.80% + $0.15 at the retail rate. Visa usually charges that rate when a card is keyed in or the batch closes late. Worth a look together.</div>
+      <div class="insight"><strong>About 48% of your Visa sales cleared at Visa's higher keyed-in rate.</strong> $33,823.45 of Visa debit and prepaid cards paid 1.75% to 1.80% + $0.20 before any markup, against 0.80% + $0.15 at the retail rate. Visa usually charges that rate when a card is keyed in or the batch closes late. Worth a look together.</div>
     </div>
 
-    <div class="section"><div class="section-header">Line by Line: Today vs AllProPay</div><table class="sxs"><thead><tr class="ph-off"><th class="band b-lbl">Your statement</th><th class="sepl band b-now" colspan="3">Payments Hub</th><th class="sepl band b-alt" colspan="3">AllProPay</th></tr><tr class="ph-only"><th class="band b-lbl">Your statement</th><th class="sepl band b-now">Payments Hub</th><th colspan="2" class="sepl band b-alt">AllProPay</th></tr><tr><th class="sub first">Card type</th><th class="sepl ph-hide sub">Volume</th><th class="ph-hide sub">Your rate</th><th class="sepl-ph sub">You paid</th><th class="sepl ph-hide sub">Your rate</th><th class="sepl-ph sub">You pay</th><th class="sub">Markup, % less</th></tr></thead><tbody><tr><td class="brand">Visa</td><td class="sepl ph-hide c-vol now">$79,216.95</td><td class="ph-hide c-vol now">2.32%</td><td class="sepl-ph c-bad now">$1,840.93</td><td class="sepl ph-hide c-vol alt">1.86%</td><td class="sepl-ph c-good alt">$1,471.95</td><td class="c-ours alt less">59% less</td></tr><tr><td class="brand">Mastercard</td><td class="sepl ph-hide c-vol now">$38,138.97</td><td class="ph-hide c-vol now">2.10%</td><td class="sepl-ph c-bad now">$802.33</td><td class="sepl ph-hide c-vol alt">1.64%</td><td class="sepl-ph c-good alt">$624.06</td><td class="c-ours alt less">59% less</td></tr><tr><td class="brand">Discover</td><td class="sepl ph-hide c-vol now">$2,087.50</td><td class="ph-hide c-vol now">2.87%</td><td class="sepl-ph c-bad now">$59.82</td><td class="sepl ph-hide c-vol alt">2.42%</td><td class="sepl-ph c-good alt">$50.48</td><td class="c-ours alt less">59% less</td></tr><tr><td class="brand">Monthly account fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$52.90</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$25.00</td><td class="c-ours alt less">53% less</td></tr><tr class="total-row"><td class="brand">October, all in</td><td class="sepl ph-hide c-vol now">$119,443.42</td><td class="ph-hide c-bad now">2.31%</td><td class="sepl-ph c-bad now">$2,755.98</td><td class="sepl ph-hide c-ours alt">1.82%</td><td class="sepl-ph c-good alt">$2,171.49</td><td class="c-ours alt less">59% less</td></tr></tbody></table><div class="sxs-save alt"><div><div class="ss-label">On top of card cost, with <span class="ss-prog">Cost+</span></div><div class="ss-sub">Same month. $989.24 today, $404.75 with me. The 0.73% inside your interchange lines becomes 0.30%, printed on its own line. $0.18 an authorization becomes $0.06. Three monthly fees become one $25 platform fee. That is $584.49 a month back, about $7,014 a year. The $249 regulatory fee on page 9 is $0 with me.</div></div><div class="ss-figure">59% less</div></div><p class="note">Everything in the Payments Hub column is lifted straight off your October statement and adds back to the $2,755.98 it billed. The AllProPay column keeps your card brand fees exactly as printed, takes the 0.73% out of each interchange rate, and adds mine. "Markup, % less" compares the part a processor adds on each card, today and with me, not the whole bill. The Visa variance line ($21.65) is kept as printed in both columns. Monthly account fees today are the $24.95 terminal software fee, the $20.00 PCI program and the $7.95 debit gateway; with me it is one $25 platform fee.</p></div>
+    <div class="section"><div class="section-header">Line by Line: Today vs AllProPay</div><table class="sxs"><thead><tr class="ph-off"><th class="band b-lbl">Your statement</th><th class="sepl band b-now" colspan="3">Payments Hub</th><th class="sepl band b-alt" colspan="3">AllProPay</th></tr><tr class="ph-only"><th class="band b-lbl">Your statement</th><th class="sepl band b-now">Payments Hub</th><th colspan="2" class="sepl band b-alt">AllProPay</th></tr><tr><th class="sub first">Card type</th><th class="sepl ph-hide sub">Volume</th><th class="ph-hide sub">Your rate</th><th class="sepl-ph sub">You paid</th><th class="sepl ph-hide sub">Your rate</th><th class="sepl-ph sub">You pay</th><th class="sub">Markup, % less</th></tr></thead><tbody><tr><td class="brand">Visa</td><td class="sepl ph-hide c-vol now">$70,948.11</td><td class="ph-hide c-vol now">1.99%</td><td class="sepl-ph c-bad now">$1,410.82</td><td class="sepl ph-hide c-vol alt">1.61%</td><td class="sepl-ph c-good alt">$1,144.76</td><td class="c-ours alt less">54% less</td></tr><tr><td class="brand">Mastercard</td><td class="sepl ph-hide c-vol now">$37,867.76</td><td class="ph-hide c-vol now">1.86%</td><td class="sepl-ph c-bad now">$705.03</td><td class="sepl ph-hide c-vol alt">1.49%</td><td class="sepl-ph c-good alt">$562.86</td><td class="c-ours alt less">54% less</td></tr><tr><td class="brand">Discover</td><td class="sepl ph-hide c-vol now">$500.00</td><td class="ph-hide c-vol now">2.65%</td><td class="sepl-ph c-bad now">$13.25</td><td class="sepl ph-hide c-vol alt">2.27%</td><td class="sepl-ph c-good alt">$11.36</td><td class="c-ours alt less">54% less</td></tr><tr><td class="brand">Monthly account fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$47.90</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$25.00</td><td class="c-ours alt less">48% less</td></tr><tr class="total-row"><td class="brand">March, all in</td><td class="sepl ph-hide c-vol now">$109,315.87</td><td class="ph-hide c-bad now">1.99%</td><td class="sepl-ph c-bad now">$2,177.00</td><td class="sepl ph-hide c-ours alt">1.60%</td><td class="sepl-ph c-good alt">$1,743.98</td><td class="c-ours alt less">54% less</td></tr></tbody></table><div class="sxs-save alt"><div><div class="ss-label">On top of card cost, with <span class="ss-prog">AllProPay</span></div><div class="ss-sub">Same month. $802.76 in March, $369.74 with me. The 0.67% inside your interchange lines becomes 0.30%, printed on its own line. $0.08 an authorization becomes $0.06. Three monthly fees become one $25 platform fee. That is $433.02 a month back, about $5,196 a year. October, after your April increase, was $989.24 against $404.75, about $7,014 a year.</div></div><div class="ss-figure">54% less</div></div><p class="note">Everything in the Payments Hub column is lifted straight off your March statement and adds back to the $2,177.00 it billed. The AllProPay column keeps your card brand fees exactly as printed, takes the 0.67% out of each interchange rate, and adds mine. "Markup, % less" compares the part a processor adds on each card, today and with me, not the whole bill. Monthly account fees in March are the $19.95 terminal software fee, the $20.00 PCI program and the $7.95 debit gateway; with me it is one $25 platform fee.</p></div>
 
-    <div class="section"><div class="section-header">Every Fee, Itemized</div><p style="margin-bottom:12px">This is your October taken apart. I have grouped it by who sets the price, so you can check each line against the pages you already have.</p><table class="sxs"><thead><tr><th class="band b-lbl" style="text-align:left">What it is</th><th class="sepl band b-now" style="text-align:center;">Payments Hub</th><th class="sepl band b-alt" style="text-align:center;">AllProPay</th></tr></thead><tbody><tr class="group"><td colspan="3">Set by the card brands, the same at every processor: $1,766.74 (1.48% of your sales)</td></tr><tr><td class="brand">Interchange at the card brands' published rates</td><td class="sepl c-ctr c-vol now">$1,518.72</td><td class="sepl c-ctr c-vol alt">$1,518.72</td></tr><tr><td class="brand">Card brand assessments and network fees</td><td class="sepl c-ctr c-vol now">$226.37</td><td class="sepl c-ctr c-vol alt">$226.37</td></tr><tr><td class="brand">Visa variance, as printed</td><td class="sepl c-ctr c-vol now">$21.65</td><td class="sepl c-ctr c-vol alt">$21.65</td></tr><tr class="group"><td colspan="3">Added on top by the processor: $989.24 today, $404.75 with me (59% less)</td></tr><tr><td class="brand">Markup inside the interchange lines: 0.73% today, 0.30% with me</td><td class="sepl c-ctr c-bad now">$871.93</td><td class="sepl c-ctr c-good alt">$358.33</td></tr><tr><td class="brand">Authorization fees, 357 at $0.18 plus 3 address checks today, $0.06 with me</td><td class="sepl c-ctr c-bad now">$64.41</td><td class="sepl c-ctr c-good alt">$21.42</td></tr><tr><td class="brand">Terminal software fee</td><td class="sepl c-ctr c-bad now">$24.95</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">PCI program</td><td class="sepl c-ctr c-bad now">$20.00</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Debit gateway</td><td class="sepl c-ctr c-bad now">$7.95</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Platform fee</td><td class="sepl c-ctr now">$0.00</td><td class="sepl c-ctr c-bad alt">$25.00</td></tr><tr class="group"><td colspan="3">Notice on page 9: a $249 annual regulatory fee will appear on your October, November or December 2026 statement. It is not in October's totals. With me it is $0.</td></tr><tr class="total-row"><td class="brand">October total</td><td class="sepl c-ctr c-bad now">$2,755.98</td><td class="sepl c-ctr c-good alt">$2,171.49</td></tr></tbody></table><p class="note">How the 0.73% shows: Visa's published rate for a debit card from a large bank is 0.05% + $0.22. Your statement prints that line, US REG, at 0.78% + $0.22. Visa retail debit is 0.80% + $0.15 and prints at 1.53% + $0.15. The same 0.73% sits in every interchange line on pages 5 and 6.</p></div>
+    <div class="section"><div class="section-header">Every Fee, Itemized</div><p style="margin-bottom:12px">This is your March taken apart. I have grouped it by who sets the price, so you can check each line against the pages you sent.</p><table class="sxs"><thead><tr><th class="band b-lbl" style="text-align:left">What it is</th><th class="sepl band b-now" style="text-align:center;">Payments Hub</th><th class="sepl band b-alt" style="text-align:center;">AllProPay</th></tr></thead><tbody><tr class="group"><td colspan="3">Set by the card brands, the same at every processor: $1,374.24 (1.26% of your sales)</td></tr><tr><td class="brand">Interchange at the card brands' published rates</td><td class="sepl c-ctr c-vol now">$1,174.03</td><td class="sepl c-ctr c-vol alt">$1,174.03</td></tr><tr><td class="brand">Card brand assessments and network fees</td><td class="sepl c-ctr c-vol now">$200.21</td><td class="sepl c-ctr c-vol alt">$200.21</td></tr><tr class="group"><td colspan="3">Added on top by the processor: $802.76 in March, $369.74 with me (54% less)</td></tr><tr><td class="brand">Markup inside the interchange lines: 0.67% in March, 0.30% with me</td><td class="sepl c-ctr c-bad now">$732.41</td><td class="sepl c-ctr c-good alt">$327.95</td></tr><tr><td class="brand">Authorization fees, 280 at $0.08 plus 1 address check in March, $0.06 with me</td><td class="sepl c-ctr c-bad now">$22.45</td><td class="sepl c-ctr c-good alt">$16.80</td></tr><tr><td class="brand">Terminal software fee</td><td class="sepl c-ctr c-bad now">$19.95</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">PCI program</td><td class="sepl c-ctr c-bad now">$20.00</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Debit gateway</td><td class="sepl c-ctr c-bad now">$7.95</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Platform fee</td><td class="sepl c-ctr now">$0.00</td><td class="sepl c-ctr c-bad alt">$25.00</td></tr><tr class="total-row"><td class="brand">March total</td><td class="sepl c-ctr c-bad now">$2,177.00</td><td class="sepl c-ctr c-good alt">$1,743.98</td></tr></tbody></table><p class="note">How the 0.67% shows: Visa's published rate for a debit card from a large bank is 0.05% + $0.22. Your March statement prints that line, US REG, at 0.72% + $0.22. Visa retail debit is 0.80% + $0.15 and prints at 1.47% + $0.15. The same 0.67% sits in every interchange line on page 5. In October the same lines print 0.73% over.</p></div>
 
     <div class="section">
       <div class="section-header">What this means</div>
       <div class="takeaways">
-        <div class="takeaway"><span class="t-num">1</span><span class="t-title">A $249 fee is on its way. With me it is $0.</span><div class="t-body">Page 9 of your October statement says a $249 annual regulatory fee will appear on your October, November or December statement. It says this may be a new fee or a fee increase. I do not charge a regulatory fee.</div></div><div class="takeaway"><span class="t-num">2</span><span class="t-title">Your pass-through interchange carries a 0.73% markup.</span><div class="t-body">Every interchange line on pages 5 and 6 sits 0.73% above the card brands' published rate. In October that was $871.93. Mine is 0.30%, on its own line, so you can check it every month.</div></div><div class="takeaway"><span class="t-num">3</span><span class="t-title">I lower the only part a processor controls.</span><div class="t-body">About 64% of your October fees are card cost and the same with anyone. The rest, $989.24, becomes $404.75 with me, about 59% less, and nothing is passed to your customers.</div></div>
+        <div class="takeaway"><span class="t-num">1</span><span class="t-title">Your fees went up after March.</span><div class="t-body">Page 9 of your March statement says Interchange Plus merchants "will see their Discount Rate increase by an additional .03% - .15%" from April 1, 2026. Your October statement shows the change: the markup inside your interchange lines went from 0.67% to 0.73%, each authorization from $0.08 to $0.18, and the terminal software fee from $19.95 to $24.95. Mine is fixed at 0.30% and $0.06, on its own line.</div></div><div class="takeaway"><span class="t-num">2</span><span class="t-title">Two months, the same result.</span><div class="t-body">March: the part Payments Hub kept, $802.76, becomes $369.74 with me, 54% less. October: $989.24 becomes $404.75, 59% less. That is about $5,196 a year at March's rates and about $7,014 a year at October's.</div></div><div class="takeaway"><span class="t-num">3</span><span class="t-title">Nothing changes for your staff or your customers.</span><div class="t-body">About 63% of your March fees are card cost and the same with anyone. I lower only the rest. Your staff take cards at the same counter the same way, and nothing is added to your customers' bill.</div></div>
       </div>
     </div>
 
@@ -878,8 +909,8 @@
 
     <div class="cta-block">
       <div class="ct-title">Your real number is already here</div>
-      <div class="ct-sub">Your October statement is decoded and your number is on this page. Start the application below and I take it from there.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000017261636&x=20270130&s=bb7624fc26c66105b76166e16193c7dc">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <div class="ct-sub">March and October are both decoded and your number is on this page. Start the application below, or we walk your staff through it on Monday's call.</div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000017261636&x=20270207&s=76f6993da4306d4b6d2616b33a29c4c8">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
       <div class="ct-or">Questions first? Text or call me at <a href="tel:+19299303969" class="ca-phone">929-930-3969</a></div>
     </div>
 
@@ -892,7 +923,7 @@
       <img src="AllProPay_Logo.jpg" alt="AllProPay">
       <span>AllProPay &middot; 800-807-0356 &middot; allpropay.com</span>
     </div>
-    <div class="fine">Figures are worked from pages 4 to 10 of your October 2026 statement and are estimates; actual cost depends on card mix and ticket size. No setup fee, no contract, no cancellation fee.</div>
+    <div class="fine">Figures are worked from your March 2026 statement and pages 4 to 10 of your October 2026 statement and are estimates; actual cost depends on card mix and ticket size. No setup fee, no contract, no cancellation fee.</div>
   </div>
 
 </div>
