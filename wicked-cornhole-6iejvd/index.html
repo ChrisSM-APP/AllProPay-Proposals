@@ -541,6 +541,9 @@
   .hero .rc-money.rc-pink .rc-bad { color: #FFB4B4; }
   .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
   .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
+  /* the blank that stands in for a missing pill on their side (Chris 2026-12-08) */
+  .hero .rc-gap .pill { visibility: hidden; border: 1px solid transparent; }
+  @media screen and (max-width: 640px) { .hero .rc-gap { display: none !important; } }
 </style>
 <style id="lean-css">
   /* regular proposal, staple trims (2026-11-24 preview) */
@@ -585,7 +588,7 @@
       <h2>Stop losing about 3% of every card sale.</h2>
       <div class="price-row two">
         <div class="price-cell">
-          <div class="rc-grp">ServFirst</div>
+          <div class="rc-grp">ServFirst</div><div class="pc-label rc-gap" aria-hidden="true"><span class="pill">&nbsp;</span></div>
           <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">3%</span><span class="rc-lbl">Taken out of every deposit</span><span class="rc-money rc-pink"><span class="rc-abt">about</span> <span class="rc-bad">$97</span> reaches you from a <span class="rc-bad">$100</span> sale</span></span></div>
           <div class="pc-sub"></div>
         </div>
