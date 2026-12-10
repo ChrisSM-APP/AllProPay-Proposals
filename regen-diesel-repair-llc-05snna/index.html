@@ -541,6 +541,9 @@
   .hero .rc-money.rc-pink .rc-bad { color: #FFB4B4; }
   .hero .price-row:last-child .price-cell:last-child { margin-bottom: 0; padding-bottom: 0; }
   .hero .price-row:last-child .price-cell:last-child .pc-value { margin-bottom: 0; }
+  /* the blank that stands in for a missing pill on their side (Chris 2026-12-08) */
+  .hero .rc-gap .pill { visibility: hidden; border: 1px solid transparent; }
+  @media screen and (max-width: 640px) { .hero .rc-gap { display: none !important; } }
 </style>
 <style id="lean-css">
   /* regular proposal, staple trims (2026-11-24 preview) */
@@ -571,7 +574,7 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Enoch, thanks for the time today. Here are the details you asked for, in writing, so you and your bookkeeper can go over them.</p><p>You keep QuickBooks, and you still take cards in person and on your invoices. Each card costs what it really costs plus my flat 0.50% and $0.10, instead of 2.99% on every card. How I handle chargebacks is below too.</p><p>If I do not hear from you first, I will call you Thursday.</p><p class="on-sign">Tammy Millar</p><p class="on-phone"><a href="tel:+19299303050">929-930-3050</a></p></div>
+  <div class="open-note"><p>Enoch, thanks for the time today. Here are the details you asked for, in writing, so you and your bookkeeper can go over them.</p><p>You keep QuickBooks, and you still take cards in person and on your invoices. Today QuickBooks charges a flat 2.5% on a tap, 2.99% on an invoice and 3.5% on a card you key in. With me, each card costs what it really costs plus my flat 0.50% and $0.10. How I handle chargebacks is below too.</p><p>If I do not hear from you first, I will call you Thursday.</p><p class="on-sign">Tammy Millar</p><p class="on-phone"><a href="tel:+19299303050">929-930-3050</a></p></div>
   </div>
 
   <div class="content">
@@ -582,16 +585,16 @@
     </div>
 
     <div class="hero">
-      <h2>Each card at its real cost, not 2.99%.</h2>
+      <h2>Each card at real cost, not 2.99% or 3.5%.</h2>
       <div class="price-row two">
         <div class="price-cell">
           <div class="rc-grp">QuickBooks</div><div class="pc-label"><span class="pill pill-today">Flat rate</span> </div>
-          <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">2.99%</span><span class="rc-lbl">In person or on an invoice</span><span class="rc-money rc-pink"><span class="rc-abt">about</span> <span class="rc-bad">$299</span> on <span class="rc-bad">$10,000</span> in monthly sales</span></span></div>
+          <div class="pc-value today"><span class="rc-duo rc-duo-them"><span class="rc-col rc-them"><span class="rc-num">2.99%</span><span class="rc-lbl">On an invoice</span><span class="rc-money rc-pink"><span class="rc-bad">$2.99</span> on a <span class="rc-bad">$100</span> sale</span></span><span class="rc-sep"></span><span class="rc-col rc-them"><span class="rc-num">3.5%</span><span class="rc-lbl">Keyed in</span><span class="rc-money rc-pink"><span class="rc-bad">$3.50</span> on a <span class="rc-bad">$100</span> sale</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
           <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Cost+</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">2.6% + $0.10</span><span class="rc-lbl">Your rate</span><span class="rc-money">about <span class="rc-good">$290/mo</span>, all in</span></span></div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">2.6% + $0.10</span><span class="rc-lbl">Your rate</span><span class="rc-money">about <span class="rc-good">$2.70</span> on a $100 sale</span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
@@ -600,9 +603,9 @@
 
     
 
-    <div class="chart-card"><div class="cc-title">One $100 debit tap</div><table class="bar-chart"><tr><td class="bc-label">QuickBooks</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value">$2.99</td></tr><tr><td class="bc-label us">Cost+</td><td class="bc-track"><div class="bc-bar us" style="width:29%"></div></td><td class="bc-value us">about $0.87</td></tr></table><div class="cc-note">A debit card from a large bank. QuickBooks charges its flat 2.99%.<br>Mine is the card's real cost, about $0.27, plus 0.50% and $0.10.</div></div>
+    <div class="chart-card"><div class="cc-title">One $100 debit tap</div><table class="bar-chart"><tr><td class="bc-label" style="color:#FFFFFF">QuickBooks</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value" style="color:#FFB4B4">$2.50</td></tr><tr><td class="bc-label us">Cost+</td><td class="bc-track"><div class="bc-bar us" style="width:35%"></div></td><td class="bc-value us" style="color:#86E3B4">about $0.87</td></tr></table><div class="cc-note">A debit card from a large bank. QuickBooks charges its flat 2.5% on a tap.<br>Mine is the card's real cost, about $0.27, plus 0.50% and $0.10.</div></div>
 
-    <div class="insight">QuickBooks charges the same <strong>2.99%</strong> on a debit card as on a business card.</div>
+    <div class="insight">QuickBooks charges <strong>3.5%</strong> on a card you key in, and the same flat rate on a debit card as on a business card.</div>
 
     <div class="read-more"><div class="sec-label">Worth a read</div><a href="https://allpropay.com/chargebacks.html" target="_blank" rel="noopener" style="display:block; text-decoration:none; border:1px solid #BFD0F5; border-left:4px solid #0052FF; background:#F3F7FF; border-radius:8px; padding:11px 16px; margin-bottom:8px; color:#0B1120;"><span style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:10pt; color:#0052FF;">How chargebacks work, and how we handle them &#8599;</span><br><span style="font-size:9pt; color:#334155;">Three layers of protection, and how to fight a dispute the right way.</span><br><span style="font-size:8pt; color:#5A6B85;">allpropay.com/chargebacks.html &middot; opens in a new tab, your proposal stays here</span></a><a href="https://allpropay.com/compare-allpropay-vs-quickbooks.html" target="_blank" rel="noopener" style="display:block; text-decoration:none; border:1px solid #BFD0F5; border-left:4px solid #0052FF; background:#F3F7FF; border-radius:8px; padding:11px 16px; margin-bottom:8px; color:#0B1120;"><span style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:10pt; color:#0052FF;">QuickBooks and AllProPay, side by side &#8599;</span><br><span style="font-size:9pt; color:#334155;">Published rates, no spin: when QuickBooks is the right call and where we fit better.</span><br><span style="font-size:8pt; color:#5A6B85;">allpropay.com/compare-allpropay-vs-quickbooks.html &middot; opens in a new tab, your proposal stays here</span></a></div>
 
@@ -610,7 +613,7 @@
     <table class="terms-table">
       <tr><td>Your account</td><td>A card terminal at the counter and your QuickBooks invoices, synced back into QuickBooks the way you work now.</td></tr>
       <tr><td>Platform fee</td><td>$25 per month</td></tr>
-      <tr><td>Your rate</td><td>Each card's real network cost, plus a flat 0.50% and $0.10 a sale. Nothing else stacked on top of it.</td></tr><tr><td>Chargebacks</td><td>Three layers: checks at the sale to head off disputes before they start, early alerts where your setup allows, and my help fighting the ones that are not fair. You call me, not an 800 number. We go over the alert options and their cost on our call.</td></tr>
+      <tr><td>QuickBooks today</td><td>2.5% on a tap or swipe, 2.99% on an invoice, 3.5% on a card you key in.</td></tr><tr><td>Your rate</td><td>Each card's real network cost, plus a flat 0.50% and $0.10 a sale. Nothing else stacked on top of it.</td></tr><tr><td>Chargebacks</td><td>Three layers: checks at the sale to head off disputes before they start, early alerts where your setup allows, and my help fighting the ones that are not fair. You call me, not an 800 number. We go over the alert options and their cost on our call.</td></tr>
       <tr><td>Funding to your bank</td><td>Next day, no charge</td></tr>
     </table>
 
@@ -619,7 +622,7 @@
     <div class="cta-block">
       <div class="ct-title">Like the number? Lock it in.</div>
       <div class="ct-sub">Nothing to send me. Your rate today is published, so your number is already on this page. Five short steps and I take it from there.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000018451078&x=20270206&s=585f71343f4c2615587a13614b28fe10">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000018451078&x=20270208&s=23a27d5ea62c166f202b5e6aa3486fd4">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
       <div class="ct-or">Questions first? Text or call me at <a href="tel:+19299303050" class="ca-phone">929-930-3050</a></div>
     </div>
 
