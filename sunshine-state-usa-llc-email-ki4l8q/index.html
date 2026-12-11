@@ -604,6 +604,11 @@
      The thin rule each side of the label is a flex pseudo-element; it is gone in the email. */
   .rc-grp { display: block !important; }
   .hero .rc-grp { text-align: center !important; }
+  /* No ::before / ::after in the email copy (Sunshine State, 2026-12-11). No mail client keeps them, so
+     the draft never had them, but this page did: the action block's glow layers, made solid by
+     _blend_rgba, painted it black, the pill showed two arrows, and the full-width header lines did not
+     meet the 680px column. Without them this page shows what the merchant gets. */
+  body::before, body::after, .page::before, .page::after, .page *::before, .page *::after { content: none !important; display: none !important; }
 </style><style id="email-toolbar-css">
   #em-toolbar { position: sticky; top: 0; z-index: 50; background: #0B1120; color: #E2E8F0;
     font-family: Arial, Helvetica, sans-serif; font-size: 13px; padding: 12px 20px;
@@ -669,7 +674,7 @@
 </div><div class="fine" style="display:block; max-width:100%; text-align:left; margin-top:8px">The Dual Pricing program passes the card processing cost to the card-paying customer as a clearly disclosed adjustment before payment; Cash and check customers pay the listed price. Any dollar comparison to a current processor is an estimate from the figures you shared, not a quote. No setup fee, no contract, no cancellation fee.</div></div>
 </td></tr></table></div>
 
-<script id="em-compose" type="application/json">{"subject": "Sunshine State USA - same 3%, no monthly fee", "body": "Hi Kale and Kayleigh,\n\nThanks for the time on Wednesday. You did not want to raise your 3%, so I put together a new offer that keeps it at 3%, takes the $20 a month to $0, and adds a $100 loyalty bonus: https://proposals.allpropay.com/sunshine-state-usa-llc-ff13mw/\n\nNo rush. I will check back in a few months like you asked. When you are ready, start the application from the page and I take it from there.\n\nChris Ste-Marie\nAllProPay\n929-930-3970\n", "draft_url": "https://mail.google.com/mail/?authuser=chris@allpropay.com#drafts?compose=1a265c029ad6b1b9"}</script><script>
+<script id="em-compose" type="application/json">{"subject": "Sunshine State USA - same 3%, no monthly fee", "body": "Hi Kale and Kayleigh,\n\nThanks for the time on Wednesday. You did not want to raise your 3%, so I put together a new offer that keeps it at 3%, takes the $20 a month to $0, and adds a $100 loyalty bonus: https://proposals.allpropay.com/sunshine-state-usa-llc-ff13mw/\n\nNo rush. I will check back in a few months like you asked. When you are ready, start the application from the page and I take it from there.\n\nChris Ste-Marie\nAllProPay\n929-930-3970\n", "draft_url": "https://mail.google.com/mail/?authuser=chris@allpropay.com#drafts?compose=1a265f1b73553d57"}</script><script>
 /* Rep-browser flag (2026-10-19): only closers open the email-ready page, so mark this browser as
    a rep's and the proposal open beacon ignores it from now on. */
 try{localStorage.setItem("app_rep","1");}catch(e){}
