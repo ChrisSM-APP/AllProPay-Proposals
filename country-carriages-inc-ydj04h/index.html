@@ -560,6 +560,94 @@
   details.book-fold .be-title { display: none; }
   @media print { details.book-fold { display: none; } }
 </style>
+<style id="design-pass">
+  /* action area: no pulsing, one plain line, real Text and Call buttons */
+  a.apply { animation: none !important; }
+  .apply-next.plain { display: block !important; font-size: 13px; font-weight: 600; line-height: 1.6; color: #C9D6EA; }
+  .apply-next.plain + .apply-next { display: none !important; }
+  .ct-acts ~ .ct-or { display: none !important; }
+  .ct-acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .ct-acts a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px;
+               border: 1px solid rgba(255,255,255,.42); border-radius: 8px; color: #fff; font-family: 'Montserrat', sans-serif;
+               font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .ct-acts a:hover { background: rgba(255,255,255,.08); }
+  .print-contact { display: none; }
+  .mbar { display: none; }
+  .dp-nogap { display: none; }
+  /* statement proposals: the button that opens the statement gets the client button look and does not pulse
+     (Chris 2026-12-13: "New look, no pulsing") */
+  details.stmt .st-btn, details.stmt .st-arw { animation: none !important; }
+  @media screen {
+    details.stmt > summary { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%) !important; border-bottom: 1px solid rgba(0,212,255,.25); }
+    details.stmt .st-btn { background: #0052FF linear-gradient(180deg, #2F73FF 0%, #0047E0 100%) !important; color: #fff !important;
+                           border: 1px solid #003CC2; border-bottom: 4px solid #002E99; border-radius: 8px !important; box-shadow: none !important; }
+    /* AllPro Rebate: the tier that is not highlighted had a grey chip that read as switched off (Chris 2026-12-13:
+       "Most Back to you looks bad"). Both chips are the same size; the quiet one is an outline. */
+    .tier-cell .t-pop { border: 1px solid var(--blue); }
+    .tier-cell .t-pop.quiet { background: transparent !important; color: #E2E8F0 !important; border-color: rgba(226,232,240,.55); }
+  }
+  @media screen {
+    /* client button: depth, on a dark panel */
+    .cta-block { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%) !important; border: 1px solid rgba(0,212,255,.25); box-shadow: none !important; }
+    .cta-block::before, .cta-block::after { display: none !important; }
+    a.apply { background: #0052FF linear-gradient(180deg, #2F73FF 0%, #0047E0 100%) !important; color: #fff !important;
+              border: 1px solid #003CC2 !important; border-bottom: 4px solid #002E99 !important; border-radius: 8px !important; box-shadow: none !important; }
+    a.apply:hover { filter: brightness(1.06); }
+    a.apply:active { transform: translateY(2px); border-bottom-width: 2px !important; }
+    /* nothing a client must read is under 12 px */
+    .rc-lbl, .rc-grp, .ct-lbl, .cc-title, .sec-label, .title-block .eyebrow, .cc-note, .pill, .bc-label,
+    .be-fallback, .be-fallback a, .stat-label, .stat-sub, .read-more span[style*="font-size:8pt"],
+    .tiers-sub, .tier-cell .t-pop, .tier-cell .t-name, .tier-cell .t-cashsub, .t-facts .k, .t-facts .v,
+    .hero-eyebrow, .opt-tag, .opt-name, .opt-mech, .opt-figure-sub, .opt-list li, .opt-note, .price-cell .pc-sub { font-size: 12px !important; }
+    .doc-footer .fine { font-size: 13px !important; font-style: normal !important; line-height: 1.5 !important; }
+    .doc-footer .sig span, .on-phone, .on-phone a { font-size: 13px !important; }
+    .doc-footer { gap: 24px; }
+    .rc-money { font-size: 14px !important; }
+  }
+  @media screen and (min-width: 641px) { .doc-footer .sig { flex: none; } .doc-footer .sig span { white-space: nowrap; } }
+  @media screen and (max-width: 640px) { .ct-acts a { flex: 1; } }
+  /* tablet width: a lane name that wraps to two lines must not push its number below the other one */
+  @media screen and (min-width: 641px) and (max-width: 900px) { .hero .price-row .rc-grp { min-height: 38px; } }
+  @media print {
+    .chart-card + .insight { font-size: 9.5pt !important; padding: 8px 12px !important; }
+    .promise { padding: 8px 14px !important; margin-top: 10px !important; }
+    .promise .g-big { display: inline !important; font-size: 10.5pt !important; margin-right: 10px; }
+    .bc-label { color: #0B1120 !important; }
+    .bc-value { color: #B3261E !important; }
+    .bc-label.us, .bc-value.us { color: #0052FF !important; }
+    .ct-acts, .mbar, .book-fold { display: none !important; }
+    /* a link card does nothing on paper (Chris 2026-12-13: "Leave it off the printed page") */
+    .read-more { display: none !important; }
+    .doc-footer .fine { font-size: 7.5pt !important; font-style: normal !important; }
+  }
+
+  /* Chris 2026-12-13: the empty space in the other column, level with our program pill, "looks odd". When the
+     other column has no pill of its own, ours sits beside the lane name, and both columns start at the number. */
+  .hero .rc-grp .dp-pill { flex: none; font-size: 12px !important; letter-spacing: 1px; padding: 4px 11px 3px; text-shadow: none; }
+  .dp-nogap + .price-row .rc-gap, .dp-nogap + .price-row .rc-grp-us + .pc-label { display: none !important; }
+  /* both lane names sit in a row of the same height, so the two big numbers stay on one line */
+  .dp-nogap + .price-row .rc-grp { min-height: 26px; }
+  @media screen and (min-width: 641px) and (max-width: 900px) { .dp-nogap + .price-row .rc-grp { min-height: 38px; } }
+
+  /* paper: a button does nothing, so the page prints who to call */
+  @media print {
+    .cta-block a.apply, .cta-block .ct-sub, .cta-block .apply-next { display: none !important; }
+    .print-contact { display: block !important; margin-top: 6px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14pt; color: #fff; }
+    .print-contact span { display: block; margin-top: 3px; font-family: 'Inter', Arial, sans-serif; font-weight: 500; font-size: 9pt; }
+  }
+
+  /* phone: the two actions stay in reach at the bottom of the screen */
+  @media screen and (max-width: 640px) {
+    .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 10px;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(11,17,32,.97); border-top: 1px solid rgba(255,255,255,.14); }
+    /* a long label (Spanish, Portuguese, a long first name) wraps to two lines inside its button; it is never cut off */
+    .mbar a { flex: 1 1 0; min-width: 0; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 4px 8px;
+              font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.15; text-align: center; text-decoration: none; }
+    .mbar .mb-main { background: #0052FF linear-gradient(180deg, #2F73FF 0%, #0047E0 100%); color: #fff; border: 1px solid #003CC2; border-bottom: 3px solid #002E99; }
+    .mbar .mb-alt { color: #fff; border: 1px solid rgba(255,255,255,.42); }
+    body { padding-bottom: 88px; }   /* the bar is 67 px with one-line labels, 83 px with two */
+  }
+</style>
 </head>
 <body>
 <div class="page">
@@ -574,26 +662,26 @@
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Connie, thanks for your time today. As promised, here it is in writing so you can go through it together when the time is right.</p><p>Your customers keep paying the card fee at the terminal, the way they do now. What changes is your side: no monthly fee, and the terminal is included.</p><p>I will call you Friday mid-morning. Text me before then if anything is unclear.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
+  <div class="open-note"><p>Connie, I heard you on the 3.85%. I brought your card price down to 3.5%.</p><p>Everything else stays the same: your customers cover the card fee at the terminal like they do now, you pay no monthly fee, and the terminal is included.</p><p>I will call you Monday after lunch. Text me before then if anything is unclear.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Connie &middot; December 9, 2026</div>
+      <div class="eyebrow">Prepared for Connie &middot; December 16, 2026</div>
       <h1 class="merchant-h">Country Carriages Inc</h1>
     </div>
 
     <div class="hero">
       <h2>Same routine at the terminal. No monthly fee.</h2>
-      <div class="price-row two">
+      <!--dp--><i class="dp-nogap"></i><!--/dp--><div class="price-row two">
         <div class="price-cell">
           <div class="rc-grp">Your processor</div><div class="pc-label rc-gap" aria-hidden="true"><span class="pill">&nbsp;</span></div>
           <div class="pc-value today"><span class="rc-col rc-them"><span class="rc-num">3.25%</span><span class="rc-lbl">Added at the terminal</span><span class="rc-money rc-pink">you still pay a monthly fee under <span class="rc-bad">$40</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
         <div class="price-cell">
-          <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Dual Pricing</span> </div>
+          <div class="rc-grp rc-grp-us">AllProPay<!--dp--><span class="pill pill-us dp-pill">Dual Pricing</span><!--/dp--></div><div class="pc-label"><span class="pill pill-us">Dual Pricing</span> </div>
           <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num">$0</span><span class="rc-lbl">Every card sale</span><span class="rc-money">you pay <span class="rc-good rc-zero">$0</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
@@ -605,23 +693,23 @@
 
     
 
-    <div class="insight">Your customers keep covering the card fee at the terminal, and the monthly fee you pay today, under $40, drops to <strong>$0</strong>.</div>
+    <div class="insight">Your customers keep covering the card fee at the terminal, now at 3.5%, and the monthly fee you pay today, under $40, drops to <strong>$0</strong>.</div>
 
     <div class="sec-label">The account</div>
     <table class="terms-table">
       <tr><td>Card terminal</td><td>Included. We program it, ship it and run test sales with you.</td></tr>
       <tr><td>Platform fee</td><td>$0 per month</td></tr>
-      <tr><td>Card price</td><td>3.85% on card sales, added at the terminal the same way it is today. Cash and check pay your regular price.</td></tr><tr><td>Per-sale fee</td><td>$0</td></tr>
+      <tr><td>Card price</td><td>3.5% on card sales, added at the terminal the same way it is today. Cash and check pay your regular price.</td></tr><tr><td>Per-sale fee</td><td>$0</td></tr>
       <tr><td>Funding to your bank</td><td>Next day, no charge</td></tr>
     </table>
 
     <p class="promise"><span class="g-big">No contract.</span><span class="g-big">No cancellation fees.</span><span class="g-big">No surprises on your statement.</span></p>
 
     <div class="cta-block">
-      <div class="ct-title">Take a look, then we talk Friday</div>
-      <div class="ct-sub">Go through it with the owner first. When you are both ready, start the application below and I take it from there, nothing to send me. I will call you Friday either way.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000018500157&x=20270207&s=3a2e25505ad29d090f4c7b2838d76bf3">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
-      <div class="ct-or">Questions first? Text or call me at <a href="tel:+19294934037" class="ca-phone">929-493-4037</a></div>
+      <div class="ct-title">Take a look, then we talk Monday</div>
+      <div class="ct-sub">Go through it with the owner first. When you are both ready, start the application below and I take it from there, nothing to send me. I will call you Monday either way.</div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000018500157&x=20270214&s=9bafaa885f6b7570b240c316a2a91f6f">Start my application</a><!--dp--><div class="apply-next plain">About 5 minutes &middot; Usually ready the same business day &middot; E-sign from your email</div><!--/dp--><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <!--dp--><div class="ct-acts"><a href="sms:+19294934037">Text Carl</a><a href="tel:+19294934037">Call 929-493-4037</a></div><div class="print-contact">Call or text Carl Brown: 929-493-4037<span>carl@allpropay.com &middot; allpropay.com</span></div><!--/dp--><div class="ct-or">Questions first? Text or call me at <a href="tel:+19294934037" class="ca-phone">929-493-4037</a></div>
     </div>
 
     <details class="book-fold"><summary>Prefer to talk it through first? Pick a time. &#9662;</summary><div class="booking-embed"><div class="be-title">Prefer to talk it through first? Pick a time.</div><iframe src="https://book.allpropay.com/portal-embed#/14701000000178006" title="Book a call with Carl Brown" loading="lazy"></iframe><div class="be-fallback">Widget not loading? <a href="https://book.allpropay.com/#/14701000000178006">Open the booking page</a>.</div></div></details>
@@ -658,5 +746,5 @@ if(a&&/^https?:/.test(a.href)){a.addEventListener("click",function(){try{ping(b.
 ping(b+"?p="+encodeURIComponent(m[1]));
 }catch(e){}})();
 </script>
-</body>
+<!--dp--><div class="mbar"><a class="mb-main" href="https://allpropay.com/start-application.html?d=53057000018500157&x=20270214&s=9bafaa885f6b7570b240c316a2a91f6f">Start application</a><a class="mb-alt" href="sms:+19294934037">Text Carl</a></div><!--/dp--></body>
 </html>
