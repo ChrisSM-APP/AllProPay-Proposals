@@ -799,6 +799,86 @@
     details.stmt > summary { flex-direction: column; align-items: flex-start; padding: 18px; } details.stmt .st-btn { align-self: stretch; text-align: center; } }
   @media print { details.stmt { border: 0; } details.stmt > summary, details.book-fold { display: none; } details.stmt > .stmt-in { padding: 0; } }
 </style>
+<style id="design-pass">
+  /* action area: no pulsing, one plain line, real Text and Call buttons */
+  a.apply { animation: none !important; }
+  .apply-next.plain { display: block !important; font-size: 13px; font-weight: 600; line-height: 1.6; color: #C9D6EA; }
+  .apply-next.plain + .apply-next { display: none !important; }
+  .ct-acts ~ .ct-or { display: none !important; }
+  .ct-acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .ct-acts a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px;
+               border: 1px solid rgba(255,255,255,.42); border-radius: 8px; color: #fff; font-family: 'Montserrat', sans-serif;
+               font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .ct-acts a:hover { background: rgba(255,255,255,.08); }
+  .print-contact { display: none; }
+  .mbar { display: none; }
+  .dp-nogap { display: none; }
+  /* statement proposals: the button that opens the statement gets the client button look and does not pulse
+     (Chris 2026-12-13: "New look, no pulsing") */
+  details.stmt .st-btn, details.stmt .st-arw { animation: none !important; }
+  @media screen {
+    details.stmt > summary { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%) !important; border-bottom: 1px solid rgba(0,212,255,.25); }
+    details.stmt .st-btn { background: #0052FF linear-gradient(180deg, #2F73FF 0%, #0047E0 100%) !important; color: #fff !important;
+                           border: 1px solid #003CC2; border-bottom: 4px solid #002E99; border-radius: 8px !important; box-shadow: none !important; }
+    /* AllPro Rebate: the tier that is not highlighted had a grey chip that read as switched off (Chris 2026-12-13:
+       "Most Back to you looks bad"). Both chips are the same size; the quiet one is an outline. */
+    .tier-cell .t-pop { border: 1px solid var(--blue); }
+    .tier-cell .t-pop.quiet { background: transparent !important; color: #E2E8F0 !important; border-color: rgba(226,232,240,.55); }
+  }
+  @media screen {
+    /* client button: depth, on a dark panel */
+    .cta-block { background: linear-gradient(160deg, #0E1830 0%, #0B1424 100%) !important; border: 1px solid rgba(0,212,255,.25); box-shadow: none !important; }
+    .cta-block::before, .cta-block::after { display: none !important; }
+    a.apply { background: #0052FF linear-gradient(180deg, #2F73FF 0%, #0047E0 100%) !important; color: #fff !important;
+              border: 1px solid #003CC2 !important; border-bottom: 4px solid #002E99 !important; border-radius: 8px !important; box-shadow: none !important; }
+    a.apply:hover { filter: brightness(1.06); }
+    a.apply:active { transform: translateY(2px); border-bottom-width: 2px !important; }
+    /* nothing a client must read is under 12 px */
+    .rc-lbl, .rc-grp, .ct-lbl, .cc-title, .sec-label, .title-block .eyebrow, .cc-note, .pill, .bc-label,
+    .be-fallback, .be-fallback a, .stat-label, .stat-sub, .read-more span[style*="font-size:8pt"],
+    .tiers-sub, .tier-cell .t-pop, .tier-cell .t-name, .tier-cell .t-cashsub, .t-facts .k, .t-facts .v,
+    .hero-eyebrow, .opt-tag, .opt-name, .opt-mech, .opt-figure-sub, .opt-list li, .opt-note, .price-cell .pc-sub { font-size: 12px !important; }
+    .doc-footer .fine { font-size: 13px !important; font-style: normal !important; line-height: 1.5 !important; }
+    .doc-footer .sig span, .on-phone, .on-phone a { font-size: 13px !important; }
+    .doc-footer { gap: 24px; }
+    .rc-money { font-size: 14px !important; }
+  }
+  @media screen and (min-width: 641px) { .doc-footer .sig { flex: none; } .doc-footer .sig span { white-space: nowrap; } }
+  @media screen and (max-width: 640px) { .ct-acts a { flex: 1; } }
+  /* tablet width: a lane name that wraps to two lines must not push its number below the other one */
+  @media screen and (min-width: 641px) and (max-width: 900px) { .hero .price-row .rc-grp { min-height: 38px; } }
+  @media print {
+    .chart-card + .insight { font-size: 9.5pt !important; padding: 8px 12px !important; }
+    .promise { padding: 8px 14px !important; margin-top: 10px !important; }
+    .promise .g-big { display: inline !important; font-size: 10.5pt !important; margin-right: 10px; }
+    .bc-label { color: #0B1120 !important; }
+    .bc-value { color: #B3261E !important; }
+    .bc-label.us, .bc-value.us { color: #0052FF !important; }
+    .ct-acts, .mbar, .book-fold { display: none !important; }
+    /* a link card does nothing on paper (Chris 2026-12-13: "Leave it off the printed page") */
+    .read-more { display: none !important; }
+    .doc-footer .fine { font-size: 7.5pt !important; font-style: normal !important; }
+  }
+
+  /* paper: a button does nothing, so the page prints who to call */
+  @media print {
+    .cta-block a.apply, .cta-block .ct-sub, .cta-block .apply-next { display: none !important; }
+    .print-contact { display: block !important; margin-top: 6px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14pt; color: #fff; }
+    .print-contact span { display: block; margin-top: 3px; font-family: 'Inter', Arial, sans-serif; font-weight: 500; font-size: 9pt; }
+  }
+
+  /* phone: the two actions stay in reach at the bottom of the screen */
+  @media screen and (max-width: 640px) {
+    .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 10px;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(11,17,32,.97); border-top: 1px solid rgba(255,255,255,.14); }
+    /* a long label (Spanish, Portuguese, a long first name) wraps to two lines inside its button; it is never cut off */
+    .mbar a { flex: 1 1 0; min-width: 0; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 4px 8px;
+              font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.15; text-align: center; text-decoration: none; }
+    .mbar .mb-main { background: #0052FF linear-gradient(180deg, #2F73FF 0%, #0047E0 100%); color: #fff; border: 1px solid #003CC2; border-bottom: 3px solid #002E99; }
+    .mbar .mb-alt { color: #fff; border: 1px solid rgba(255,255,255,.42); }
+    body { padding-bottom: 88px; }   /* the bar is 67 px with one-line labels, 83 px with two */
+  }
+</style>
 </head>
 <body>
 <div class="page">
@@ -808,23 +888,23 @@
     <img src="AllProPay_Logo.jpg" alt="AllProPay" class="logo-img">
     <div class="contact">
       <span class="ct-lbl">Call or text</span>
-      <a class="ct-phone" href="tel:+19294934037">929-493-4037</a>
-      <a class="ct-mail" href="mailto:carl@allpropay.com">carl@allpropay.com</a>
+      <a class="ct-phone" href="tel:+19299303970">929-930-3970</a>
+      <a class="ct-mail" href="mailto:chris@allpropay.com">chris@allpropay.com</a>
       <a class="ct-web" href="https://allpropay.com">allpropay.com</a>
     </div>
   </div>
-  <div class="open-note"><p>Melissa, thanks for sending your statements so fast, and I hope you are feeling better.</p><p>I re-ran your October statement line by line at my pricing. Every line Worldpay charges you comes down: the rate, the per-sale fee, the monthly fees, and the $405.58 in transaction risk fees goes to $0. What Worldpay keeps on top of card cost is cut about in half.</p><p>Your terminal, payment links and QuickBooks sync are all in the $25 a month.</p><p class="on-sign">Carl Brown</p><p class="on-phone"><a href="tel:+19294934037">929-493-4037</a></p></div>
+  <div class="open-note"><p>Melissa, this is Chris. I run AllProPay, and Carl filled me in.</p><p>We priced you against your old Worldpay bill, not against what you can get today. That is on us. I re-ran your October at a new price, and it comes in under Square's published rate for keyed and card-on-file payments, which is how most of your October went through.</p><p>You also get a team that knows your account and picks up the phone when something is wrong with your money. Not a ticket queue.</p><p class="on-sign">Chris Ste-Marie</p><p class="on-phone"><a href="tel:+19299303970">929-930-3970</a></p></div>
   </div>
 
   <div class="content">
 
     <div class="title-block">
-      <div class="eyebrow">Prepared for Melissa &middot; December 9, 2026</div>
+      <div class="eyebrow">Prepared for Melissa &middot; December 16, 2026</div>
       <h1 class="merchant-h">Glass and Mirror Inc</h1>
     </div>
 
     <div class="hero">
-      <h2>What Worldpay keeps, cut about in half.</h2>
+      <h2>Under Square's rate, with a team that answers.</h2>
       <div class="price-row two">
         <div class="price-cell">
           <div class="rc-grp">Worldpay</div><div class="pc-label"><span class="pill pill-today">Cost+</span> </div>
@@ -833,18 +913,18 @@
         </div>
         <div class="price-cell">
           <div class="rc-grp rc-grp-us">AllProPay</div><div class="pc-label"><span class="pill pill-us">Cost+</span> </div>
-          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num"><span class="rc-nw">3.68%<span class="chip">53% less</span></span></span><span class="rc-lbl">October fees</span><span class="rc-money rc-mirror"><span class="rc-good">$1,418.35</span></span></span></div>
+          <div class="pc-value us"><span class="rc-col rc-us"><span class="rc-num"><span class="rc-nw">3.35%<span class="chip">65% less</span></span></span><span class="rc-lbl">October fees</span><span class="rc-money rc-mirror"><span class="rc-good">$1,291.00</span></span></span></div>
           <div class="pc-sub"></div>
         </div>
       </div>
-      <div class="hero-extra">Both sides are your $38,592 in October card sales. On every card you pay what Visa, Mastercard, Discover and American Express charge, at cost, plus a flat 1.25% and $0.10 a sale. $25 a month covers the account: terminal, payment links, invoicing and virtual terminal. Nothing else sits on top.</div>
+      <div class="hero-extra">Both sides are your $38,592 in October card sales. On every card you pay what Visa, Mastercard, Discover and American Express charge, at cost, plus a flat 0.92% and $0.10 a sale. $25 a month covers the account: terminal, payment links, invoicing and virtual terminal. Nothing else sits on top.</div>
     </div>
 
     
 
-    <div class="chart-card"><div class="cc-title">What Worldpay keeps</div><table class="bar-chart"><tr><td class="bc-label" style="color:#FFFFFF">Worldpay</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value" style="color:#FFB4B4">$1,110</td></tr><tr><td class="bc-label us">AllProPay</td><td class="bc-track"><div class="bc-bar us" style="width:47%"></div></td><td class="bc-value us" style="color:#86E3B4">$518</td></tr></table><div class="cc-note">$900.25 of your October is what the card brands charge at every processor. The bars are the rest, the part a processor controls.<br>Worldpay's one $10.00 chargeback fee is not in the bars. It is in Worldpay's total above.</div></div><div class="chart-card"><div class="cc-title">Every line, lower</div><table class="bar-chart"><tr><td class="bc-label">Rate</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">1.50%</span> to <span style="color:#86E3B4">1.25%</span></td></tr><tr><td class="bc-label">Per sale</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$0.15</span> to <span style="color:#86E3B4">$0.10</span></td></tr><tr><td class="bc-label">Monthly</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$28.50</span> to <span style="color:#86E3B4">$25</span></td></tr><tr><td class="bc-label">Risk fees</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$405.58</span> to <span style="color:#86E3B4">$0</span></td></tr><tr><td class="bc-label">Volume fees</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$81.05</span> to <span style="color:#86E3B4">$0</span></td></tr></table><div class="cc-note">Worldpay figures are your October statement. Volume fees are the 0.06% adjustment and the 0.15% access fee.<br>Monthly today is Saferpayments Basic, the location fee and the terminal fee.</div></div>
+    <div class="chart-card"><div class="cc-title">Your October, three ways</div><table class="bar-chart"><tr><td class="bc-label" style="color:#FFFFFF">Worldpay</td><td class="bc-track"><div class="bc-bar" style="width:100%"></div></td><td class="bc-value" style="color:#FFB4B4">$2,020</td></tr><tr><td class="bc-label" style="color:#FFFFFF">Square</td><td class="bc-track"><div class="bc-bar" style="width:68%"></div></td><td class="bc-value" style="color:#FFB4B4">$1,367</td></tr><tr><td class="bc-label us">AllProPay</td><td class="bc-track"><div class="bc-bar us" style="width:64%"></div></td><td class="bc-value us" style="color:#86E3B4">$1,291</td></tr></table><div class="cc-note">Same $38,592.38 and 107 sales. Worldpay is your October statement. Square is its published rate for keyed and card-on-file payments, 3.5% + $0.15, the way most of your October went through. At its published invoice rate, 3.3% + $0.30, October would be $1,305.65.<br>Square rates as published at squareup.com, verify current. Square is a trademark of its owner; AllProPay is not affiliated with or endorsed by Square. Figures are estimates, not a promise of savings.</div></div><div class="chart-card"><div class="cc-title">Every Worldpay line, lower</div><table class="bar-chart"><tr><td class="bc-label">Rate</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">1.50%</span> to <span style="color:#86E3B4">0.92%</span></td></tr><tr><td class="bc-label">Per sale</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$0.15</span> to <span style="color:#86E3B4">$0.10</span></td></tr><tr><td class="bc-label">Monthly</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$28.50</span> to <span style="color:#86E3B4">$25</span></td></tr><tr><td class="bc-label">Risk fees</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$405.58</span> to <span style="color:#86E3B4">$0</span></td></tr><tr><td class="bc-label">Volume fees</td><td class="bc-track"></td><td class="bc-value" style="color:#FFFFFF"><span style="color:#FFB4B4">$81.05</span> to <span style="color:#86E3B4">$0</span></td></tr></table><div class="cc-note">Worldpay figures are your October statement. Volume fees are the 0.06% adjustment and the 0.15% access fee.<br>Monthly today is Saferpayments Basic, the location fee and the terminal fee.</div></div>
 
-    <div class="insight">Of October's $2,020.32, $900.25 is set by the card brands at every processor. What Worldpay adds on top goes from <strong style="color:#FFB4B4">$1,110.07</strong> to <strong style="color:#86E3B4">$518.10</strong> with me, <strong>about 53% less</strong>. Same October, <span style="color:#86E3B4;font-weight:800">$601.97</span> less, about <span style="color:#86E3B4;font-weight:800">$7,224</span> less per year.</div>
+    <div class="insight">Same October: <strong>$1,291.00</strong> with me, <strong>$75.78 a month under</strong> Square's published keyed rate and <strong>$729.32 a month under</strong> what Worldpay charged.</div>
 
     <div class="section">
       <div class="section-header">Your October statement, decoded</div>
@@ -855,7 +935,7 @@
       </div>
       </div>
 
-    <details class="stmt" id="statement"><summary><span><span class="st-t">Your October statement, line by line</span><span class="st-s">Card mix, every fee, and my pricing next to yours</span></span><span class="st-btn"><span class="st-open">Open the comparison<span class="st-arw">&#9662;</span></span><span class="st-close">Close &#9652;</span></span></summary><div class="stmt-in"><div class="section"><div class="insight"><strong>More than half of your fees stayed with Worldpay.</strong> Of October's $2,020.32, $900.25 is interchange and card brand fees, set by Visa, Mastercard, Discover and American Express and charged the same way at every processor. $10.00 is the fee on one chargeback. Worldpay added the other $1,110.07 on top: 1.50% on every card, 0.21% more in two volume fees, $405.58 in transaction risk fees, $0.15 a sale and $28.50 in fixed fees. That is the only part a processor controls, and I cut it by about 53%.</div>
+    <details class="stmt" id="statement"><summary><span><span class="st-t">Your October statement, line by line</span><span class="st-s">Card mix, every fee, and my pricing next to yours</span></span><span class="st-btn"><span class="st-open">Open the comparison<span class="st-arw">&#9662;</span></span><span class="st-close">Close &#9652;</span></span></summary><div class="stmt-in"><div class="section"><div class="insight"><strong>More than half of your fees stayed with Worldpay.</strong> Of October's $2,020.32, $900.25 is interchange and card brand fees, set by Visa, Mastercard, Discover and American Express and charged the same way at every processor. $10.00 is the fee on one chargeback. Worldpay added the other $1,110.07 on top: 1.50% on every card, 0.21% more in two volume fees, $405.58 in transaction risk fees, $0.15 a sale and $28.50 in fixed fees. That is the only part a processor controls, and I cut it by about 65%.</div>
     </div>
 <div class="section">
       <div class="section-header">Where your volume came from</div>
@@ -872,15 +952,17 @@
       <div class="insight"><strong>Visa and Mastercard were 78% of your October.</strong> Your average sale was about $361. With Worldpay, Mastercard cost you 5.52% all in and Visa 5.04%. The card brands' own share of those sales was under 2.6%; the rest was Worldpay.</div>
     </div>
 
-    <div class="section"><div class="section-header">Line by Line: Today vs AllProPay</div><table class="sxs"><thead><tr class="ph-off"><th class="band b-lbl">Your statement</th><th class="sepl band b-now" colspan="3">Worldpay</th><th class="sepl band b-alt" colspan="3">AllProPay</th></tr><tr class="ph-only"><th class="band b-lbl">Your statement</th><th class="sepl band b-now">Worldpay</th><th colspan="2" class="sepl band b-alt">AllProPay</th></tr><tr><th class="sub first">Card type</th><th class="sepl ph-hide sub">Volume</th><th class="ph-hide sub">Your rate</th><th class="sepl-ph sub">You paid</th><th class="sepl ph-hide sub">Your rate</th><th class="sepl-ph sub">You pay</th><th class="sub">Markup, % less</th></tr></thead><tbody><tr><td class="brand">Visa</td><td class="sepl ph-hide c-vol now">$17,154.76</td><td class="ph-hide c-vol now">5.04%</td><td class="sepl-ph c-bad now">$863.88</td><td class="sepl ph-hide c-vol alt">3.48%</td><td class="sepl-ph c-good alt">$597.74</td><td class="c-ours alt less">55% less</td></tr><tr><td class="brand">Mastercard</td><td class="sepl ph-hide c-vol now">$13,013.29</td><td class="ph-hide c-vol now">5.52%</td><td class="sepl-ph c-bad now">$717.75</td><td class="sepl ph-hide c-vol alt">3.84%</td><td class="sepl-ph c-good alt">$499.30</td><td class="c-ours alt less">57% less</td></tr><tr><td class="brand">American Express</td><td class="sepl ph-hide c-vol now">$4,689.23</td><td class="ph-hide c-vol now">5.12%</td><td class="sepl-ph c-bad now">$240.17</td><td class="sepl ph-hide c-vol alt">3.58%</td><td class="sepl-ph c-good alt">$167.86</td><td class="c-ours alt less">55% less</td></tr><tr><td class="brand">Discover</td><td class="sepl ph-hide c-vol now">$3,735.10</td><td class="ph-hide c-vol now">3.85%</td><td class="sepl-ph c-bad now">$143.97</td><td class="sepl ph-hide c-vol alt">3.15%</td><td class="sepl-ph c-good alt">$117.75</td><td class="c-ours alt less">36% less</td></tr><tr><td class="brand">Per-sale fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$16.05</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$10.70</td><td class="c-ours alt less">33% less</td></tr><tr><td class="brand">Monthly fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$28.50</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$25.00</td><td class="c-ours alt less">12% less</td></tr><tr><td class="brand">Chargeback fee, one</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$10.00</td><td class="sepl ph-hide alt"></td><td class="sepl-ph alt"></td><td class="alt less"></td></tr><tr class="total-row"><td class="brand">October</td><td class="sepl ph-hide c-vol now">$38,592.38</td><td class="ph-hide c-bad now">5.24%</td><td class="sepl-ph c-bad now">$2,020.32</td><td class="sepl ph-hide c-ours alt">3.68%</td><td class="sepl-ph c-good alt">$1,418.35</td><td class="c-ours alt less">53% less</td></tr></tbody></table><div class="sxs-save alt"><div><div class="ss-label">On top of card cost, with <span class="ss-prog">AllProPay</span></div><div class="ss-sub">Same month. $1,110.07 today, $518.10 with me. The 1.50% rate, the two extra volume fees and the transaction risk fees become one flat 1.25%. $0.15 a sale becomes $0.10. Three fixed fees become one $25 fee. With Worldpay's $10.00 chargeback fee, that is $601.97 a month back.</div></div><div class="ss-figure">53% less</div></div><p class="note">Everything in the Worldpay column is lifted straight off your October statement. It adds back to the $2,020.32 debited, one $10.00 chargeback fee included. The AllProPay column keeps your interchange and card brand fees exactly as printed and replaces only what Worldpay adds on top with mine. "Markup, % less" compares that added part on each card, today and with me, not the whole bill. Each card row carries its share of Worldpay's two volume fees (0.06% and 0.15%) and its own transaction risk fee. Monthly fees today are Saferpayments Basic, the location fee and the terminal fee; with me it is one $25 monthly fee.</p></div>
+    <div class="section"><div class="section-header">Line by Line: Today vs AllProPay</div><table class="sxs"><thead><tr class="ph-off"><th class="band b-lbl">Your statement</th><th class="sepl band b-now" colspan="3">Worldpay</th><th class="sepl band b-alt" colspan="3">AllProPay</th></tr><tr class="ph-only"><th class="band b-lbl">Your statement</th><th class="sepl band b-now">Worldpay</th><th colspan="2" class="sepl band b-alt">AllProPay</th></tr><tr><th class="sub first">Card type</th><th class="sepl ph-hide sub">Volume</th><th class="ph-hide sub">Your rate</th><th class="sepl-ph sub">You paid</th><th class="sepl ph-hide sub">Your rate</th><th class="sepl-ph sub">You pay</th><th class="sub">Markup, % less</th></tr></thead><tbody><tr><td class="brand">Visa</td><td class="sepl ph-hide c-vol now">$17,154.76</td><td class="ph-hide c-vol now">5.04%</td><td class="sepl-ph c-bad now">$863.88</td><td class="sepl ph-hide c-vol alt">3.15%</td><td class="sepl-ph c-good alt">$541.15</td><td class="c-ours alt less">67% less</td></tr><tr><td class="brand">Mastercard</td><td class="sepl ph-hide c-vol now">$13,013.29</td><td class="ph-hide c-vol now">5.52%</td><td class="sepl-ph c-bad now">$717.75</td><td class="sepl ph-hide c-vol alt">3.51%</td><td class="sepl-ph c-good alt">$456.35</td><td class="c-ours alt less">69% less</td></tr><tr><td class="brand">American Express</td><td class="sepl ph-hide c-vol now">$4,689.23</td><td class="ph-hide c-vol now">5.12%</td><td class="sepl-ph c-bad now">$240.17</td><td class="sepl ph-hide c-vol alt">3.25%</td><td class="sepl-ph c-good alt">$152.38</td><td class="c-ours alt less">67% less</td></tr><tr><td class="brand">Discover</td><td class="sepl ph-hide c-vol now">$3,735.10</td><td class="ph-hide c-vol now">3.85%</td><td class="sepl-ph c-bad now">$143.97</td><td class="sepl ph-hide c-vol alt">2.82%</td><td class="sepl-ph c-good alt">$105.42</td><td class="c-ours alt less">53% less</td></tr><tr><td class="brand">Per-sale fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$16.05</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$10.70</td><td class="c-ours alt less">33% less</td></tr><tr><td class="brand">Monthly fees</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$28.50</td><td class="sepl ph-hide alt"></td><td class="sepl-ph c-good alt">$25.00</td><td class="c-ours alt less">12% less</td></tr><tr><td class="brand">Chargeback fee, one</td><td class="sepl ph-hide now"></td><td class="ph-hide now"></td><td class="sepl-ph c-bad now">$10.00</td><td class="sepl ph-hide alt"></td><td class="sepl-ph alt"></td><td class="alt less"></td></tr><tr class="total-row"><td class="brand">October</td><td class="sepl ph-hide c-vol now">$38,592.38</td><td class="ph-hide c-bad now">5.24%</td><td class="sepl-ph c-bad now">$2,020.32</td><td class="sepl ph-hide c-ours alt">3.35%</td><td class="sepl-ph c-good alt">$1,291.00</td><td class="c-ours alt less">65% less</td></tr></tbody></table><div class="sxs-save alt"><div><div class="ss-label">On top of card cost, with <span class="ss-prog">AllProPay</span></div><div class="ss-sub">Same month. $1,110.07 today, $390.75 with me. The 1.50% rate, the two extra volume fees and the transaction risk fees become one flat 0.92%. $0.15 a sale becomes $0.10. Three fixed fees become one $25 fee. With Worldpay's $10.00 chargeback fee, that is $729.32 a month back.</div></div><div class="ss-figure">65% less</div></div><p class="note">Everything in the Worldpay column is lifted straight off your October statement. It adds back to the $2,020.32 debited, one $10.00 chargeback fee included. The AllProPay column keeps your interchange and card brand fees exactly as printed and replaces only what Worldpay adds on top with mine. "Markup, % less" compares that added part on each card, today and with me, not the whole bill. Each card row carries its share of Worldpay's two volume fees (0.06% and 0.15%) and its own transaction risk fee. Monthly fees today are Saferpayments Basic, the location fee and the terminal fee; with me it is one $25 monthly fee.</p></div>
 
-    <div class="section"><div class="section-header">Every Fee, Itemized</div><p style="margin-bottom:12px">This is your October taken apart. I have grouped it by who sets the price, so you can check each line against the pages you already have.</p><table class="sxs"><thead><tr><th class="band b-lbl" style="text-align:left">What it is</th><th class="sepl band b-now" style="text-align:center;">Worldpay</th><th class="sepl band b-alt" style="text-align:center;">AllProPay</th></tr></thead><tbody><tr class="group"><td colspan="3">Set by the card brands, the same at every processor: $900.25 (2.33% of your sales)</td></tr><tr><td class="brand">Interchange (card-issuing banks, and American Express's own rate)</td><td class="sepl c-ctr c-vol now">$833.45</td><td class="sepl c-ctr c-vol alt">$833.45</td></tr><tr><td class="brand">Card brand assessments and network fees</td><td class="sepl c-ctr c-vol now">$66.80</td><td class="sepl c-ctr c-vol alt">$66.80</td></tr><tr class="group"><td colspan="3">Added on top by the processor: $1,110.07 today, $518.10 with me (53% less)</td></tr><tr><td class="brand">Processing fees: 1.50% on every card today, 1.25% with me</td><td class="sepl c-ctr c-bad now">$578.89</td><td class="sepl c-ctr c-good alt">$482.40</td></tr><tr><td class="brand">Transaction risk fees</td><td class="sepl c-ctr c-bad now">$405.58</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Network and processor access fee, 0.15%</td><td class="sepl c-ctr c-bad now">$57.89</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Monthly discount adjustment, 0.06%</td><td class="sepl c-ctr c-bad now">$23.16</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Transaction fees: $0.15 a sale today, $0.10 with me, 107 sales</td><td class="sepl c-ctr c-bad now">$16.05</td><td class="sepl c-ctr c-good alt">$10.70</td></tr><tr><td class="brand">Monthly fees: Saferpayments Basic $24.95, location fee $2.50, terminal fee $1.05 today; one $25 fee with me</td><td class="sepl c-ctr c-bad now">$28.50</td><td class="sepl c-ctr c-good alt">$25.00</td></tr><tr><td class="brand">Chargeback service fee, one</td><td class="sepl c-ctr c-bad now">$10.00</td><td class="sepl c-ctr alt"></td></tr><tr class="total-row"><td class="brand">October total</td><td class="sepl c-ctr c-bad now">$2,020.32</td><td class="sepl c-ctr c-good alt">$1,418.35</td></tr></tbody></table><p class="note">Why the rate is what it is: the card brands' share of your October was 2.33%. Worldpay's own charges added another 2.88% on top, and that is the part I lower.</p></div>
+    <div class="section"><div class="section-header">Every Fee, Itemized</div><p style="margin-bottom:12px">This is your October taken apart. I have grouped it by who sets the price, so you can check each line against the pages you already have.</p><table class="sxs"><thead><tr><th class="band b-lbl" style="text-align:left">What it is</th><th class="sepl band b-now" style="text-align:center;">Worldpay</th><th class="sepl band b-alt" style="text-align:center;">AllProPay</th></tr></thead><tbody><tr class="group"><td colspan="3">Set by the card brands, the same at every processor: $900.25 (2.33% of your sales)</td></tr><tr><td class="brand">Interchange (card-issuing banks, and American Express's own rate)</td><td class="sepl c-ctr c-vol now">$833.45</td><td class="sepl c-ctr c-vol alt">$833.45</td></tr><tr><td class="brand">Card brand assessments and network fees</td><td class="sepl c-ctr c-vol now">$66.80</td><td class="sepl c-ctr c-vol alt">$66.80</td></tr><tr class="group"><td colspan="3">Added on top by the processor: $1,110.07 today, $390.75 with me (65% less)</td></tr><tr><td class="brand">Processing fees: 1.50% on every card today, 0.92% with me</td><td class="sepl c-ctr c-bad now">$578.89</td><td class="sepl c-ctr c-good alt">$355.05</td></tr><tr><td class="brand">Transaction risk fees</td><td class="sepl c-ctr c-bad now">$405.58</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Network and processor access fee, 0.15%</td><td class="sepl c-ctr c-bad now">$57.89</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Monthly discount adjustment, 0.06%</td><td class="sepl c-ctr c-bad now">$23.16</td><td class="sepl c-ctr c-good alt">$0.00</td></tr><tr><td class="brand">Transaction fees: $0.15 a sale today, $0.10 with me, 107 sales</td><td class="sepl c-ctr c-bad now">$16.05</td><td class="sepl c-ctr c-good alt">$10.70</td></tr><tr><td class="brand">Monthly fees: Saferpayments Basic $24.95, location fee $2.50, terminal fee $1.05 today; one $25 fee with me</td><td class="sepl c-ctr c-bad now">$28.50</td><td class="sepl c-ctr c-good alt">$25.00</td></tr><tr><td class="brand">Chargeback service fee, one</td><td class="sepl c-ctr c-bad now">$10.00</td><td class="sepl c-ctr alt"></td></tr><tr class="total-row"><td class="brand">October total</td><td class="sepl c-ctr c-bad now">$2,020.32</td><td class="sepl c-ctr c-good alt">$1,291.00</td></tr></tbody></table><p class="note">Why the rate is what it is: the card brands' share of your October was 2.33%. Worldpay's own charges added another 2.88% on top, and that is the part I lower.</p></div>
 
     <div class="section">
       <div class="section-header">What this means</div>
       <div class="takeaways">
-        <div class="takeaway"><span class="t-num">1</span><span class="t-title">Worldpay is adding fees, not taking them off.</span><div class="t-body">The Worldpay notice we went over in November adds a yearly system fee of up to $755 and raises the batch fee to $0.35. Neither one is in these October numbers. With me, $25 a month is the only fixed fee, and it is in writing.</div></div>
-<div class="takeaway"><span class="t-num">2</span><span class="t-title">$405.58 in transaction risk fees in one month.</span><div class="t-body">That one line was more than 1% of your October sales. With me there is no risk fee, no access fee and no adjustment fee. Every card is its real cost plus a flat 1.25% and $0.10 a sale, about 53% less on top of card cost.</div></div>
+        <div class="takeaway"><span class="t-num">1</span><span class="t-title">Under Square's published rate for how you take cards.</span><div class="t-body">Most of your October was keyed in: the card brands' card-not-present fee ran on 97% of your Visa sales and 67% of your Mastercard sales. At Square's published rate for keyed and card-on-file payments, 3.5% + $0.15, the same October is $1,366.78. At its published invoice rate, 3.3% + $0.30, it is $1,305.65. With me it is $1,291.00. Square rates as published at squareup.com, verify current. Square is a trademark of its owner; AllProPay is not affiliated with or endorsed by Square. Figures are estimates, not a promise of savings.</div>
+</div>
+
+<div class="takeaway"><span class="t-num">2</span><span class="t-title">$405.58 in transaction risk fees in one month.</span><div class="t-body">That one line was more than 1% of your October sales. With me there is no risk fee, no access fee and no adjustment fee. Every card is its real cost plus a flat 0.92% and $0.10 a sale, about 65% less on top of card cost.</div></div>
 <div class="takeaway"><span class="t-num">3</span><span class="t-title">Online payments and QuickBooks, in the same $25.</span><div class="t-body">You told me you are now more interested in taking payments online. Payment links, invoicing and a virtual terminal come with the account, and card payments post into QuickBooks so nothing gets entered twice.</div></div>
       </div>
     </div>
@@ -902,12 +984,12 @@
 
     <div class="cta-block">
       <div class="ct-title">Your real number is already here</div>
-      <div class="ct-sub">Your October statement is decoded and your number is on this page. Start the application below and I take it from there.</div>
-      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000015622410&x=20270207&s=5a4a0565ffffcd607185440519b89010">Start my application</a><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
-      <div class="ct-or">Questions first? Text or call me at <a href="tel:+19294934037" class="ca-phone">929-493-4037</a></div>
+      <div class="ct-sub">Your October is decoded and your number is on this page. Start the application below and my team sets up your terminal, payment links and QuickBooks sync.</div>
+      <a class="apply" href="https://allpropay.com/start-application.html?d=53057000015622410&x=20270214&s=9e028b8fca25c78774e4459c52cbbc01">Start my application</a><!--dp--><div class="apply-next plain">About 5 minutes &middot; Usually ready the same business day &middot; E-sign from your email</div><!--/dp--><div class="apply-next"><span class="an-chip">About 5 minutes</span><span class="an-chip">Usually ready the same business day</span><span class="an-chip">E-sign from your email</span></div>
+      <!--dp--><div class="ct-acts"><a href="sms:+19299303970">Text Chris</a><a href="tel:+19299303970">Call 929-930-3970</a></div><div class="print-contact">Call or text Chris Ste-Marie: 929-930-3970<span>chris@allpropay.com &middot; allpropay.com</span></div><!--/dp--><div class="ct-or">Questions first? Text or call me at <a href="tel:+19299303970" class="ca-phone">929-930-3970</a></div>
     </div>
 
-    <details class="book-fold"><summary>Prefer to talk it through first? Pick a time. &#9662;</summary><div class="booking-embed"><div class="be-title">Prefer to talk it through first? Pick a time.</div><iframe src="https://book.allpropay.com/portal-embed#/14701000000178006" title="Book a call with Carl Brown" loading="lazy"></iframe><div class="be-fallback">Widget not loading? <a href="https://book.allpropay.com/#/14701000000178006">Open the booking page</a>.</div></div></details>
+    <details class="book-fold"><summary>Prefer to talk it through first? Pick a time. &#9662;</summary><div class="booking-embed"><div class="be-title">Prefer to talk it through first? Pick a time.</div><iframe src="https://book.allpropay.com/portal-embed#/14701000000122127" title="Book a call with Chris Ste-Marie" loading="lazy"></iframe><div class="be-fallback">Widget not loading? <a href="https://book.allpropay.com/#/14701000000122127">Open the booking page</a>.</div></div></details>
 
   </div>
 
@@ -947,5 +1029,5 @@ ping(b+"?p="+encodeURIComponent(m[1]));
 if(location.hash==="#statement"){d.open=true;setTimeout(function(){d.scrollIntoView();},60);}
 window.addEventListener("beforeprint",function(){d.open=true;});}catch(e){}})();
 </script>
-</body>
+<!--dp--><div class="mbar"><a class="mb-main" href="https://allpropay.com/start-application.html?d=53057000015622410&x=20270214&s=9e028b8fca25c78774e4459c52cbbc01">Start application</a><a class="mb-alt" href="sms:+19299303970">Text Chris</a></div><!--/dp--></body>
 </html>
